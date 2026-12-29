@@ -30,9 +30,9 @@ SPORT_THEMES = {
     "football": {
         "label": "FOOTBALL",
         "emoji": "⚽",
-        "bg_inner": (24, 118, 92),
-        "bg_outer": (9, 34, 38),
-        "badge_fill": (24, 148, 96),
+        "bg_inner": (24, 128, 96),
+        "bg_outer": (7, 36, 34),
+        "badge_fill": (22, 154, 98),
         "ring": (166, 240, 198),
         "pill_text": (130, 255, 190),
         "keywords": ["football", "soccer", "fifa", "uefa", "premier league", "la liga", "serie a", "bundesliga", "ucl", "isl", "fc ", " united", " city"],
@@ -40,8 +40,8 @@ SPORT_THEMES = {
     "kabaddi": {
         "label": "KABADDI",
         "emoji": "🤼",
-        "bg_inner": (168, 72, 28),
-        "bg_outer": (46, 16, 14),
+        "bg_inner": (184, 76, 28),
+        "bg_outer": (48, 15, 12),
         "badge_fill": (232, 92, 24),
         "ring": (255, 205, 92),
         "pill_text": (255, 220, 110),
@@ -50,8 +50,8 @@ SPORT_THEMES = {
     "tennis": {
         "label": "TENNIS",
         "emoji": "🎾",
-        "bg_inner": (34, 102, 138),
-        "bg_outer": (12, 28, 48),
+        "bg_inner": (34, 112, 148),
+        "bg_outer": (10, 28, 52),
         "badge_fill": (154, 206, 38),
         "ring": (240, 250, 180),
         "pill_text": (215, 255, 90),
@@ -60,8 +60,8 @@ SPORT_THEMES = {
     "wrestling": {
         "label": "WRESTLING",
         "emoji": "🥊",
-        "bg_inner": (126, 28, 46),
-        "bg_outer": (24, 10, 18),
+        "bg_inner": (146, 28, 52),
+        "bg_outer": (26, 8, 18),
         "badge_fill": (204, 34, 50),
         "ring": (245, 196, 64),
         "pill_text": (255, 206, 26),
@@ -70,8 +70,8 @@ SPORT_THEMES = {
     "news": {
         "label": "NEWS",
         "emoji": "📰",
-        "bg_inner": (36, 72, 128),
-        "bg_outer": (12, 22, 42),
+        "bg_inner": (30, 86, 158),
+        "bg_outer": (9, 20, 44),
         "badge_fill": (204, 34, 50),
         "ring": (235, 240, 250),
         "pill_text": (255, 220, 110),
@@ -80,8 +80,8 @@ SPORT_THEMES = {
     "movies": {
         "label": "MOVIES",
         "emoji": "🎬",
-        "bg_inner": (98, 44, 128),
-        "bg_outer": (26, 12, 38),
+        "bg_inner": (118, 42, 148),
+        "bg_outer": (24, 9, 38),
         "badge_fill": (180, 42, 92),
         "ring": (245, 196, 64),
         "pill_text": (255, 215, 120),
@@ -89,9 +89,9 @@ SPORT_THEMES = {
     },
     "default": {
         "label": "SPORTS",
-        "emoji": "📺",
-        "bg_inner": (62, 76, 132),
-        "bg_outer": (18, 22, 46),
+        "emoji": "🏏🏐🏑",
+        "bg_inner": (72, 76, 148),
+        "bg_outer": (16, 20, 46),
         "badge_fill": (212, 36, 52),
         "ring": (214, 184, 112),
         "pill_text": (255, 206, 26),
@@ -123,8 +123,11 @@ COUNTRY_META = {
 
 def detect_sport(title: str, channel_name: str = "") -> str:
     text = f" {title} {channel_name} ".lower()
-    # Pehle specific sports/news/movies check karo taaki "news" cricket mein na ghuse
-    for sport in ("cricket", "football", "kabaddi", "tennis", "wrestling", "news", "movies"):
+    if re.search(r"\b(news|news18|aaj tak|ndtv|republic|bbc|cnn|times now|zee news|india tv)\b", text):
+        return "news"
+    if re.search(r"\b(movie|movies|cinema|film|box office|star gold|sony max|zee cinema)\b", text):
+        return "movies"
+    for sport in ("cricket", "football", "kabaddi", "tennis", "wrestling"):
         cfg = SPORT_THEMES[sport]
         if any(kw in text for kw in cfg["keywords"]):
             return sport
@@ -176,15 +179,28 @@ def fetch_emoji_image(emoji_char: str, target_size: int) -> Image.Image | None:
         return None
 
 
-def make_radial_bg(size: int, sport: str) -> Image.Image:
+def _shift_rgb(rgb: tuple[int, int, int], shift: int) -> tuple[int, int, int]:
+    return (
+        max(0, min(255, rgb[0] + shift)),
+        max(0, min(255, rgb[1] + shift // 2)),
+        max(0, min(255, rgb[2] - shift // 2)),
+    )
+
+
+def make_radial_bg(size: int, sport: str, seed_text: str = "") -> Image.Image:
     cfg = SPORT_THEMES.get(sport, SPORT_THEMES["default"])
-    c_inner = cfg["bg_inner"]
-    c_outer = cfg["bg_outer"]
+    digest = hashlib.md5(f"{sport}:{seed_text}".encode("utf-8")).digest()
+    shift = (digest[0] % 37) - 18  # -18..+18 subtle per-event variation
+    cx_mul = 0.36 + (digest[1] % 29) / 100.0  # 0.36..0.64
+    cy_mul = 0.34 + (digest[2] % 25) / 100.0  # 0.34..0.58
+
+    c_inner = _shift_rgb(cfg["bg_inner"], shift)
+    c_outer = _shift_rgb(cfg["bg_outer"], shift // 2)
 
     img = Image.new("RGBA", (size, size), (*c_outer, 255))
     px = img.load()
-    cx, cy = size * 0.5, size * 0.44
-    max_r = math.hypot(size * 0.65, size * 0.65)
+    cx, cy = size * cx_mul, size * cy_mul
+    max_r = math.hypot(size * 0.68, size * 0.68)
 
     for y in range(size):
         dy = y - cy
@@ -197,6 +213,14 @@ def make_radial_bg(size: int, sport: str) -> Image.Image:
                 int(c_inner[2] + (c_outer[2] - c_inner[2]) * t),
                 255,
             )
+
+    # Subtle diagonal sheen / glow lines for distinct look per card
+    overlay = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    angle_offset = (digest[3] % 220) + 80
+    od.line((0, size - angle_offset, size, angle_offset), fill=(255, 255, 255, 18), width=140)
+    overlay = overlay.filter(ImageFilter.GaussianBlur(radius=36))
+    img = Image.alpha_composite(img, overlay)
     return img.filter(ImageFilter.GaussianBlur(radius=2))
 
 
@@ -336,7 +360,7 @@ def resolve_team(team: str):
 
 def build_sport_logo(title: str, out_file: str, channel_name: str = "", size: int = 1024) -> str:
     sport = detect_sport(title, channel_name)
-    canvas = make_radial_bg(size, sport)
+    canvas = make_radial_bg(size, sport, seed_text=f"{channel_name}|{title}")
     draw = ImageDraw.Draw(canvas)
 
     pad = int(size * 0.045)
