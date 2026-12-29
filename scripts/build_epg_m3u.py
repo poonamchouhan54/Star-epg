@@ -45,6 +45,10 @@ HEADERS = {
 }
 
 
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
 def make_channel_name(slug: str) -> str:
     name = " ".join(w.capitalize() for w in slug.split("-"))
     return re.sub(r"\bHd\b", "HD", name)
@@ -76,40 +80,92 @@ def fetch_epg_requests(url: str) -> tuple[int, str]:
     session = requests.Session()
     for attempt in range(2):
         try:
-            r = session.get(url, headers=HEADERS, timeout=20)
+            r = session.get(url, headers=HEADERS, timeout=15)
             if r.status_code in (409, 429) and attempt == 0:
-                time.sleep(1.5)
+                time.sleep(1.0)
                 continue
             return r.status_code, r.text if r.ok else ""
         except requests.RequestException:
             if attempt == 0:
-                time.sleep(1.0)
+                time.sleep(0.8)
     return 0, ""
 
 
-def fetch_epg_playwright_batch(items: list[tuple[str, str]]) -> dict[str, tuple[int, str]]:
-    out = {}
-    try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        return out
+def _fetch_single_webview(slug: str, url: str) -> tuple[str, tuple[int, str]]:
+    from playwright.sync_api import sync_playwright
+
+    blocked_hosts = (
+        "googlesyndication.com",
+        "googletagmanager.com",
+        "google-analytics.com",
+        "statcounter.com",
+        "doubleclick.net",
+    )
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--no-sandbox", "--disable-dev-shm-usage"],
+        )
         context = browser.new_context(
             user_agent=HEADERS["User-Agent"],
             locale="en-IN",
         )
         page = context.new_page()
-        for slug, url in items:
+        page.set_default_timeout(12000)
+
+        def route_handler(route):
+            req = route.request
+            if req.resource_type in ("image", "media", "font") or any(
+                h in req.url for h in blocked_hosts
+            ):
+                route.abort()
+            else:
+                route.continue_()
+
+        page.route("**/*", route_handler)
+
+        try:
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=12000)
+            page.wait_for_timeout(500)
+            status = resp.status if resp else 0
+            html = page.content()
+            return slug, (status, html)
+        except Exception:
+            return slug, (0, "")
+        finally:
             try:
-                resp = page.goto(url, wait_until="domcontentloaded", timeout=30000)
-                status = resp.status if resp else 0
-                html = page.content()
-                out[slug] = (status, html)
+                context.close()
             except Exception:
+                pass
+            try:
+                browser.close()
+            except Exception:
+                pass
+
+
+def fetch_epg_playwright_batch(items: list[tuple[str, str]]) -> dict[str, tuple[int, str]]:
+    out = {}
+    try:
+        import playwright.sync_api  # noqa: F401
+    except ImportError:
+        return out
+
+    log(f"[webview] Running {len(items)} isolated WebViews (3 parallel)...")
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {
+            pool.submit(_fetch_single_webview, slug, url): slug
+            for slug, url in items
+        }
+        for fut in as_completed(futures):
+            slug = futures[fut]
+            try:
+                res_slug, result = fut.result(timeout=25)
+                out[res_slug] = result
+                log(f"[webview] {res_slug} -> status {result[0]}")
+            except Exception as e:
                 out[slug] = (0, "")
-        browser.close()
+                log(f"[webview] {slug} -> timeout/error: {e}")
     return out
 
 
@@ -117,7 +173,8 @@ def build_channels_json(previous_json: dict) -> dict:
     channels_data = {}
     blocked_items = []
 
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    log(f"[http] Fetching {len(URLS)} channels...")
+    with ThreadPoolExecutor(max_workers=6) as pool:
         futures = {
             pool.submit(fetch_epg_requests, url): (slug, url)
             for slug, url in URLS.items()
@@ -144,7 +201,6 @@ def build_channels_json(previous_json: dict) -> dict:
                 if status in (403, 409, 429, 503, 0):
                     blocked_items.append((slug, url))
 
-    # Agar requests 409/block de toh Playwright fallback
     if blocked_items and os.getenv("USE_PLAYWRIGHT_FALLBACK", "1") == "1":
         pw_results = fetch_epg_playwright_batch(blocked_items)
         for slug, (status, html) in pw_results.items():
@@ -157,14 +213,19 @@ def build_channels_json(previous_json: dict) -> dict:
                     "channel_name": channel_name,
                 }
             elif previous_json.get(slug, {}).get("status") == "live":
-                # Temporary block mein purana live title na khoye
                 channels_data[slug] = {
                     **previous_json[slug],
                     "stale": True,
                     "debug_status": status,
                 }
+            else:
+                channels_data[slug] = {
+                    "status": "offline",
+                    "title": None,
+                    "channel_name": channel_name,
+                    "debug_status": status,
+                }
 
-    # Preserve exact key order from URLS
     return {slug: channels_data[slug] for slug in URLS}
 
 
@@ -177,7 +238,7 @@ def parse_playlist_blocks(text: str) -> list[str]:
 
 def fetch_text_safe(url: str) -> str:
     try:
-        r = requests.get(url, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=25)
+        r = requests.get(url, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=20)
         return r.text if r.ok else ""
     except requests.RequestException:
         return ""
@@ -243,6 +304,7 @@ def rewrite_m3u_block(block: str, clean_title: str) -> str:
 
 
 def build_m3u(channels_data: dict) -> str:
+    log("[m3u] Fetching Primary, Sony, Jio playlists...")
     primary_blocks = parse_playlist_blocks(fetch_text_safe(PLAYLIST_URL))
     sony_blocks = parse_playlist_blocks(fetch_text_safe(SONY_PLAYLIST_URL))
     jio_blocks = parse_playlist_blocks(fetch_text_safe(JIO_PLAYLIST_URL))
@@ -255,6 +317,7 @@ def build_m3u(channels_data: dict) -> str:
         )
 
     lines = ["#EXTM3U"]
+    matched_count = 0
     for _, info in channels_data.items():
         if info.get("status") != "live" or not info.get("title") or not info.get("channel_name"):
             continue
@@ -265,7 +328,9 @@ def build_m3u(channels_data: dict) -> str:
             continue
 
         lines.append(rewrite_m3u_block(matched, info["title"]))
+        matched_count += 1
 
+    log(f"[m3u] Matched {matched_count} live channels.")
     return "\n\n".join(lines) + "\n"
 
 
@@ -287,6 +352,7 @@ def main() -> None:
 
     m3u_text = build_m3u(channels_data)
     m3u_path.write_text(m3u_text, encoding="utf-8")
+    log("[done] Wrote output/channels_live.json and output/live_events.m3u")
 
 
 if __name__ == "__main__":
