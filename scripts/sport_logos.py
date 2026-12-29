@@ -3,8 +3,10 @@ import io
 import math
 import os
 import re
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from pathlib import Path
+
 import requests
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
@@ -12,9 +14,12 @@ FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
 ]
 
+EMOJI_CACHE_DIR = Path("/tmp/twemoji_cache")
+
 SPORT_THEMES = {
     "cricket": {
         "label": "CRICKET",
+        "emoji": "🏏",
         "bg_inner": (88, 124, 168),
         "bg_outer": (16, 33, 64),
         "badge_fill": (212, 36, 52),
@@ -24,15 +29,17 @@ SPORT_THEMES = {
     },
     "football": {
         "label": "FOOTBALL",
+        "emoji": "⚽",
         "bg_inner": (24, 118, 92),
         "bg_outer": (9, 34, 38),
         "badge_fill": (24, 148, 96),
         "ring": (166, 240, 198),
         "pill_text": (130, 255, 190),
-        "keywords": ["football", "soccer", "fifa", "uefa", "premier league", "la liga", "serie a", "bundesliga", "ucl", "isl", "fc ", " united", " city", " real madrid", " barcelona"],
+        "keywords": ["football", "soccer", "fifa", "uefa", "premier league", "la liga", "serie a", "bundesliga", "ucl", "isl", "fc ", " united", " city"],
     },
     "kabaddi": {
         "label": "KABADDI",
+        "emoji": "🤼",
         "bg_inner": (168, 72, 28),
         "bg_outer": (46, 16, 14),
         "badge_fill": (232, 92, 24),
@@ -42,6 +49,7 @@ SPORT_THEMES = {
     },
     "tennis": {
         "label": "TENNIS",
+        "emoji": "🎾",
         "bg_inner": (34, 102, 138),
         "bg_outer": (12, 28, 48),
         "badge_fill": (154, 206, 38),
@@ -51,6 +59,7 @@ SPORT_THEMES = {
     },
     "wrestling": {
         "label": "WRESTLING",
+        "emoji": "🥊",
         "bg_inner": (126, 28, 46),
         "bg_outer": (24, 10, 18),
         "badge_fill": (204, 34, 50),
@@ -58,8 +67,29 @@ SPORT_THEMES = {
         "pill_text": (255, 206, 26),
         "keywords": ["wwe", "aew", "ufc", "mma", "wrestling", "raw", "smackdown", "nxt"],
     },
+    "news": {
+        "label": "NEWS",
+        "emoji": "📰",
+        "bg_inner": (36, 72, 128),
+        "bg_outer": (12, 22, 42),
+        "badge_fill": (204, 34, 50),
+        "ring": (235, 240, 250),
+        "pill_text": (255, 220, 110),
+        "keywords": ["news", "aaj tak", "republic", "ndtv", "cnn", "bbc", "times now", "india tv", "zee news", "news18", "headline"],
+    },
+    "movies": {
+        "label": "MOVIES",
+        "emoji": "🎬",
+        "bg_inner": (98, 44, 128),
+        "bg_outer": (26, 12, 38),
+        "badge_fill": (180, 42, 92),
+        "ring": (245, 196, 64),
+        "pill_text": (255, 215, 120),
+        "keywords": ["movie", "movies", "cinema", "film", "box office", "hbo", "star gold", "sony max", "zee cinema"],
+    },
     "default": {
         "label": "SPORTS",
+        "emoji": "📺",
         "bg_inner": (62, 76, 132),
         "bg_outer": (18, 22, 46),
         "badge_fill": (212, 36, 52),
@@ -93,9 +123,9 @@ COUNTRY_META = {
 
 def detect_sport(title: str, channel_name: str = "") -> str:
     text = f" {title} {channel_name} ".lower()
-    for sport, cfg in SPORT_THEMES.items():
-        if sport == "default":
-            continue
+    # Pehle specific sports/news/movies check karo taaki "news" cricket mein na ghuse
+    for sport in ("cricket", "football", "kabaddi", "tennis", "wrestling", "news", "movies"):
+        cfg = SPORT_THEMES[sport]
         if any(kw in text for kw in cfg["keywords"]):
             return sport
     return "default"
@@ -118,6 +148,32 @@ def fit_text_width(draw: ImageDraw.ImageDraw, text: str, max_w: int, start_size:
         size -= 2
     font = load_bold_font(min_size)
     return font, draw.textbbox((0, 0), text, font=font)
+
+
+def _emoji_to_codepoints(emoji_char: str) -> str:
+    cps = [f"{ord(ch):x}" for ch in emoji_char if ord(ch) != 0xFE0F]
+    return "-".join(cps)
+
+
+def fetch_emoji_image(emoji_char: str, target_size: int) -> Image.Image | None:
+    code = _emoji_to_codepoints(emoji_char)
+    if not code:
+        return None
+    EMOJI_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    cache_file = EMOJI_CACHE_DIR / f"{code}.png"
+    try:
+        if cache_file.exists():
+            raw = cache_file.read_bytes()
+        else:
+            url = f"https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/72x72/{code}.png"
+            r = requests.get(url, timeout=12)
+            r.raise_for_status()
+            raw = r.content
+            cache_file.write_bytes(raw)
+        img = Image.open(io.BytesIO(raw)).convert("RGBA")
+        return img.resize((target_size, target_size), Image.Resampling.LANCZOS)
+    except Exception:
+        return None
 
 
 def make_radial_bg(size: int, sport: str) -> Image.Image:
@@ -144,65 +200,6 @@ def make_radial_bg(size: int, sport: str) -> Image.Image:
     return img.filter(ImageFilter.GaussianBlur(radius=2))
 
 
-def _draw_sport_icon(canvas: Image.Image, cx: int, cy: int, r: int, sport: str):
-    layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-
-    if sport == "cricket":
-        d.ellipse(
-            (cx - r // 2, cy - r // 2, cx + r // 2, cy + r // 2),
-            fill=(204, 34, 50, 255),
-            outline=(255, 245, 245, 255),
-            width=6,
-        )
-        d.arc(
-            (cx - r // 2 + 8, cy - r // 2 + 6, cx + r // 2 - 8, cy + r // 2 - 6),
-            start=25,
-            end=155,
-            fill=(255, 225, 225, 240),
-            width=4,
-        )
-    elif sport == "football":
-        d.ellipse(
-            (cx - r // 2, cy - r // 2, cx + r // 2, cy + r // 2),
-            fill=(248, 250, 255, 255),
-            outline=(20, 30, 35, 255),
-            width=6,
-        )
-        ir = int(r * 0.20)
-        d.regular_polygon((cx, cy, ir), nvertices=5, fill=(20, 30, 35, 255))
-    elif sport == "kabaddi":
-        f = load_bold_font(int(r * 0.95))
-        b = d.textbbox((0, 0), "K", font=f)
-        d.text(
-            (cx - (b[2] - b[0]) / 2, cy - (b[3] - b[1]) / 2 - 6),
-            "K",
-            fill=(255, 255, 255, 255),
-            font=f,
-        )
-    elif sport == "tennis":
-        d.ellipse(
-            (cx - r // 2, cy - r // 2, cx + r // 2, cy + r // 2),
-            fill=(182, 232, 42, 255),
-            outline=(24, 36, 16, 255),
-            width=6,
-        )
-        d.arc((cx - r, cy - r // 2, cx, cy + r // 2), start=-55, end=55, fill=(255, 255, 255, 240), width=5)
-        d.arc((cx, cy - r // 2, cx + r, cy + r // 2), start=125, end=235, fill=(255, 255, 255, 240), width=5)
-    else:
-        f = load_bold_font(int(r * 0.72))
-        tag = "VS" if sport == "wrestling" else "SP"
-        b = d.textbbox((0, 0), tag, font=f)
-        d.text(
-            (cx - (b[2] - b[0]) / 2, cy - (b[3] - b[1]) / 2 - 4),
-            tag,
-            fill=(255, 255, 255, 255),
-            font=f,
-        )
-
-    canvas.alpha_composite(layer)
-
-
 def draw_sport_badge(draw: ImageDraw.ImageDraw, canvas: Image.Image, cx: int, cy: int, size: int, sport: str):
     cfg = SPORT_THEMES.get(sport, SPORT_THEMES["default"])
     r = int(size * 0.165)
@@ -218,7 +215,16 @@ def draw_sport_badge(draw: ImageDraw.ImageDraw, canvas: Image.Image, cx: int, cy
         outline=(*cfg["ring"], 255),
         width=8,
     )
-    _draw_sport_icon(canvas, cx, cy, int(r * 1.15), sport)
+
+    emoji_size = int(r * 1.28)
+    emoji_img = fetch_emoji_image(cfg["emoji"], emoji_size)
+    if emoji_img is not None:
+        canvas.paste(emoji_img, (cx - emoji_size // 2, cy - emoji_size // 2), emoji_img)
+    else:
+        f = load_bold_font(int(r * 0.72))
+        tag = cfg["label"][:2]
+        b = draw.textbbox((0, 0), tag, font=f)
+        draw.text((cx - (b[2] - b[0]) / 2, cy - (b[3] - b[1]) / 2 - 4), tag, fill=(255, 255, 255, 255), font=f)
 
     pill_w, pill_h = int(size * 0.48), int(size * 0.082)
     px0 = cx - pill_w // 2
@@ -346,7 +352,7 @@ def build_sport_logo(title: str, out_file: str, channel_name: str = "", size: in
     m1 = resolve_team(teams[0]) if teams else None
     m2 = resolve_team(teams[1]) if teams else None
 
-    if m1 and m2:
+    if m1 and m2 and sport in ("cricket", "football", "kabaddi", "tennis", "wrestling"):
         try:
             f1 = fetch_flag(m1[0])
             f2 = fetch_flag(m2[0])
