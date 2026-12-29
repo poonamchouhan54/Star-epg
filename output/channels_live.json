@@ -1,107 +1,26 @@
 {
-  "star-sports-1-hd": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Star Sports 1 HD"
-  },
-  "star-sports-1-hindi-hd": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Star Sports 1 Hindi HD"
-  },
-  "star-sports-2-hd": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Star Sports 2 HD"
-  },
-  "star-sports-2-hindi-hd": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Star Sports 2 Hindi HD"
-  },
-  "star-sports-3": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Star Sports 3"
-  },
-  "star-sports-khel": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Star Sports Khel"
-  },
-  "dd-sports": {
+  "204": {
     "status": "live",
-    "title": "Asian Open Short Track Speed Skating Trophy",
-    "channel_name": "Dd Sports"
+    "channel_name": "DD Sports",
+    "title": "The Great Indian Cricket Show",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png"
   },
-  "star-sports-select-1": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Star Sports Select 1"
-  },
-  "star-sports-select-2": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Star Sports Select 2"
-  },
-  "EUROSPORT HD": {
+  "696": {
     "status": "live",
+    "channel_name": "News18 Odia",
+    "title": "News 18 Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-news-18-live-5ef3b17f5ec9.png"
+  },
+  "875": {
+    "status": "live",
+    "channel_name": "Eurosport HD",
     "title": "Big Bash League Cricket",
-    "channel_name": "Eurosport hd"
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png"
   },
-  "EUROSPORT SD": {
+  "1294": {
     "status": "live",
+    "channel_name": "Eurosport",
     "title": "Test Cricket",
-    "channel_name": "Eurosport sd"
-  },
-  "Sony sports 3 Hindi HD": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Sony sports 3 hindi hd"
-  },
-  "Sony sports 1 HD": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Sony sports 1 hd"
-  },
-  "Sony sports 2 HD": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Sony sports 2 hd"
-  },
-  "Sony sports 5 HD": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Sony sports 5 hd"
-  },
-  "Sony sports 4 Tamil": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Sony sports 4 tamil"
-  },
-  "Sony sports 4 Telugu": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Sony sports 4 telugu"
-  },
-  "Sony sports 4 Kannada": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Sony sports 4 kannada"
-  },
-  "Unite8 Sports 2 HD": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Unite8 sports 2 hd"
-  },
-  "Unite8 Sports 1 HD": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Unite8 sports 1 hd"
-  },
-  "dd-sports-1": {
-    "status": "offline",
-    "title": null,
-    "channel_name": "Dd Sports 1"
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-test-cricket-6126c194a7f6.png"
   }
 }
