@@ -2,8 +2,14 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Khelo India Tribal Games",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-tribal-games-15a9e47d67bd.png"
+    "title": "Khelo India Beach Games",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-beach-games-450188708a5e.png"
+  },
+  "696": {
+    "status": "live",
+    "channel_name": "News18 Odia",
+    "title": "Odisha Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-odisha-live-6a88b6562130.png"
   },
   "875": {
     "status": "live",
