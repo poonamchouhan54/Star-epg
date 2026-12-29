@@ -1,55 +1,47 @@
+import gzip
+import io
 import json
-import os
-import random
 import re
-import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
-from bs4 import BeautifulSoup
 
-URLS = {
-    "star-sports-1-hd": "https://www.epgschedule.com/channel/star-sports-1-hd/",
-    "star-sports-1-hindi-hd": "https://www.epgschedule.com/channel/star-sports-1-hindi-hd/",
-    "star-sports-2-hd": "https://www.epgschedule.com/channel/star-sports-2-hd/",
-    "star-sports-2-hindi-hd": "https://www.epgschedule.com/channel/star-sports-2-hindi-hd/",
-    "star-sports-3": "https://www.epgschedule.com/channel/star-sports-3/",
-    "star-sports-khel": "https://www.epgschedule.com/channel/star-sports-khel/",
-    "dd-sports": "https://www.epgschedule.com/channel/dd-sports/",
-    "star-sports-select-1": "https://www.epgschedule.com/channel/star-sports-select-1/",
-    "star-sports-select-2": "https://www.epgschedule.com/channel/star-sports-select-2/",
-    "EUROSPORT HD": "https://www.epgschedule.com/channel/eurosport-hd/",
-    "EUROSPORT SD": "https://www.epgschedule.com/channel/eurosport/",
-    "Sony sports 3 Hindi HD": "https://www.epgschedule.com/channel/sony-sports-ten-3-hindi-hd/",
-    "Sony sports 1 HD": "https://www.epgschedule.com/channel/sony-sports-ten-1-hd/",
-    "Sony sports 2 HD": "https://www.epgschedule.com/channel/sony-sports-ten-2-hd/",
-    "Sony sports 5 HD": "https://www.epgschedule.com/channel/sony-sports-ten-5-hd/",
-    "Sony sports 4 Tamil": "https://www.epgschedule.com/channel/sony-sports-ten-4-tamil/",
-    "Sony sports 4 Telugu": "https://www.epgschedule.com/channel/sony-sports-ten-4-telugu/",
-    "Sony sports 4 Kannada": "https://www.epgschedule.com/channel/sony-sports-ten-4-kannada/",
-    "Unite8 Sports 2 HD": "https://www.epgschedule.com/channel/unite8-sports-2-hd/",
-    "Unite8 Sports 1 HD": "https://www.epgschedule.com/channel/unite8-sports-1-hd/",
-    "dd-sports-1": "https://www.epgschedule.com/channel/dd-sports-1/",
-    # Naye channels yahan comma laga kar add kar sakte hain
-}
+EPG_GZ_URL = "https://avkb.short.gy/epg.xml.gz"
 
 PLAYLIST_URL = "https://mainplaylist.poonamchouhan076.workers.dev/"
 SONY_PLAYLIST_URL = "https://raw.githubusercontent.com/sportlive18/Sonyliv-Playlist-Autoupdate/refs/heads/main/sony.m3u"
 JIO_PLAYLIST_URL = "https://raw.githubusercontent.com/Prtstream820894/Jio-tv-playlist/refs/heads/main/playlist.m3u"
 
+CHANNEL_SLUGS = {
+    "star-sports-1-hd": ["star sports 1 hd", "star sports 1"],
+    "star-sports-1-hindi-hd": ["star sports 1 hindi hd", "star sports 1 hindi"],
+    "star-sports-2-hd": ["star sports 2 hd", "star sports 2"],
+    "star-sports-2-hindi-hd": ["star sports 2 hindi hd", "star sports hindi 2"],
+    "star-sports-3": ["star sports 3"],
+    "star-sports-khel": ["star sports khel"],
+    "dd-sports": ["dd sports"],
+    "star-sports-select-1": ["star sports select 1"],
+    "star-sports-select-2": ["star sports select 2"],
+    "EUROSPORT HD": ["eurosport hd"],
+    "EUROSPORT SD": ["eurosport"],
+    "Sony sports 3 Hindi HD": ["sony sports ten 3 hindi hd", "sony sports 3 hindi"],
+    "Sony sports 1 HD": ["sony sports ten 1 hd", "sony sports 1"],
+    "Sony sports 2 HD": ["sony sports ten 2 hd", "sony sports 2"],
+    "Sony sports 5 HD": ["sony sports ten 5 hd", "sony sports 5"],
+    "Sony sports 4 Tamil": ["sony sports ten 4 tamil", "sony sports 4 tamil"],
+    "Sony sports 4 Telugu": ["sony sports ten 4 telugu", "sony sports 4 telugu"],
+    "Sony sports 4 Kannada": ["sony sports ten 4 kannada", "sony sports 4 kannada"],
+    "Unite8 Sports 2 HD": ["unite8 sports 2 hd", "unite8 sports 2"],
+    "Unite8 Sports 1 HD": ["unite8 sports 1 hd", "unite8 sports 1"],
+    "dd-sports-1": ["dd sports 1"],
+}
+
 USER_AGENT = (
     "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
 )
-
-HEADERS = {
-    "User-Agent": USER_AGENT,
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-    "Accept-Language": "en-IN,en-US;q=0.9,en;q=0.8",
-    "Referer": "https://www.epgschedule.com/",
-    "Upgrade-Insecure-Requests": "1",
-}
 
 
 def log(msg: str) -> None:
@@ -61,215 +53,110 @@ def make_channel_name(slug: str) -> str:
     return re.sub(r"\bHd\b", "HD", name)
 
 
-def extract_live_from_html(html: str) -> str:
-    if not html:
-        return ""
+def parse_xmltv_time(raw: str | None) -> datetime | None:
+    if not raw:
+        return None
+    s = raw.strip()
+    m = re.match(r"^(\d{14})(?:\s*([+-]\d{4}|Z))?$", s)
+    if not m:
+        return None
+    dt = datetime.strptime(m.group(1), "%Y%m%d%H%M%S")
+    tz_part = m.group(2)
+    if not tz_part or tz_part == "Z":
+        return dt.replace(tzinfo=timezone.utc)
+    sign = 1 if tz_part[0] == "+" else -1
+    hours = int(tz_part[1:3])
+    mins = int(tz_part[3:5])
+    from datetime import timedelta
 
-    soup = BeautifulSoup(html, "html.parser")
-    el = soup.select_one("#live-now .live-title, .live-title")
-    if el:
-        text = re.sub(r"\s+", " ", el.get_text(" ", strip=True))
-        if "live" in text.lower():
-            return text
+    return dt.replace(tzinfo=timezone(sign * timedelta(hours=hours, minutes=mins)))
 
-    ld_match = re.search(
-        r'"name"\s*:\s*"([^"]+)"[\s\S]{0,400}?"isLiveBroadcast"\s*:\s*true',
-        html,
-        re.IGNORECASE,
+
+def norm_text(s: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", s.lower())).strip()
+
+
+def fetch_epg_xml(url: str) -> bytes:
+    r = requests.get(
+        url,
+        headers={"User-Agent": USER_AGENT, "Accept": "*/*"},
+        allow_redirects=True,
+        timeout=45,
     )
-    if ld_match:
-        return ld_match.group(1).strip()
-
-    return ""
-
-
-def fetch_epg_requests(url: str) -> tuple[int, str]:
-    session = requests.Session()
-    for attempt in range(2):
-        try:
-            r = session.get(url, headers=HEADERS, timeout=15)
-            if r.status_code in (409, 429) and attempt == 0:
-                time.sleep(1.2)
-                continue
-            return r.status_code, r.text if r.ok else ""
-        except requests.RequestException:
-            if attempt == 0:
-                time.sleep(0.8)
-    return 0, ""
+    r.raise_for_status()
+    raw = r.content
+    if raw[:2] == b"\x1f\x8b":
+        with gzip.GzipFile(fileobj=io.BytesIO(raw)) as gz:
+            return gz.read()
+    return raw
 
 
-def _fetch_real_browser_source(slug: str, url: str) -> tuple[str, tuple[int, str]]:
-    from playwright.sync_api import sync_playwright
+def build_channels_from_xmltv(xml_bytes: bytes, previous_json: dict) -> dict:
+    root = ET.fromstring(xml_bytes)
+    now = datetime.now(timezone.utc)
 
-    blocked_hosts = (
-        "googlesyndication.com",
-        "googletagmanager.com",
-        "google-analytics.com",
-        "statcounter.com",
-        "doubleclick.net",
-    )
+    # channel_id -> list of normalized display names
+    id_to_names: dict[str, list[str]] = {}
+    for ch in root.findall("channel"):
+        cid = (ch.attrib.get("id") or "").strip()
+        if not cid:
+            continue
+        names = [norm_text(dn.text or "") for dn in ch.findall("display-name") if (dn.text or "").strip()]
+        names.append(norm_text(cid))
+        id_to_names[cid] = names
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            args=[
-                "--no-sandbox",
-                "--disable-dev-shm-usage",
-                "--disable-blink-features=AutomationControlled",
-            ],
-        )
-        context = browser.new_context(
-            user_agent=USER_AGENT,
-            locale="en-IN",
-            viewport={"width": 412, "height": 915},
-            is_mobile=True,
-            has_touch=True,
-        )
-        context.add_init_script(
-            "Object.defineProperty(navigator, 'webdriver', { get: () => undefined });"
-        )
-        page = context.new_page()
-        page.set_default_timeout(15000)
+    # Map each slug to matching channel IDs
+    slug_to_cids: dict[str, set[str]] = {slug: set() for slug in CHANNEL_SLUGS}
+    for cid, names in id_to_names.items():
+        hay = " | ".join(names)
+        for slug, aliases in CHANNEL_SLUGS.items():
+            if any(norm_text(a) in hay for a in aliases):
+                slug_to_cids[slug].add(cid)
 
-        def route_handler(route):
-            req = route.request
-            if req.resource_type in ("image", "media", "font") or any(
-                h in req.url for h in blocked_hosts
-            ):
-                route.abort()
-            else:
-                route.continue_()
+    # Collect currently live programmes
+    live_by_cid: dict[str, str] = {}
+    for prog in root.findall("programme"):
+        cid = (prog.attrib.get("channel") or "").strip()
+        if not cid:
+            continue
+        start_dt = parse_xmltv_time(prog.attrib.get("start"))
+        stop_dt = parse_xmltv_time(prog.attrib.get("stop"))
+        if not start_dt or not stop_dt:
+            continue
+        if start_dt <= now < stop_dt:
+            title_el = prog.find("title")
+            title = re.sub(r"\s+", " ", (title_el.text or "")).strip() if title_el is not None else ""
+            if title:
+                live_by_cid[cid] = title
 
-        page.route("**/*", route_handler)
-
-        try:
-            # 1) Pehle site ka home page open karke session/referer banate hain
-            try:
-                page.goto("https://www.epgschedule.com/", wait_until="domcontentloaded", timeout=12000)
-                page.wait_for_timeout(random.randint(400, 900))
-            except Exception:
-                pass
-
-            # 2) Channel page open karke rendered source read karte hain
-            resp = page.goto(url, wait_until="domcontentloaded", timeout=15000)
-            page.wait_for_timeout(random.randint(700, 1300))
-            status = resp.status if resp else 0
-            source_html = page.evaluate("() => document.documentElement.outerHTML") or page.content()
-
-            # 3) Agar page abhi bhi block/empty lage toh view-source: URL try karte hain
-            if status in (0, 403, 409, 429, 503) or len(source_html) < 1000:
-                try:
-                    vs_page = context.new_page()
-                    vs_page.goto(f"view-source:{url}", wait_until="domcontentloaded", timeout=12000)
-                    vs_text = vs_page.evaluate(
-                        "() => document.body ? document.body.innerText : document.documentElement.innerText"
-                    )
-                    if vs_text and len(vs_text) > len(source_html):
-                        source_html = vs_text
-                        if status == 0:
-                            status = 200
-                    vs_page.close()
-                except Exception:
-                    pass
-
-            return slug, (status, source_html)
-        except Exception as e:
-            log(f"[webview-err] {slug}: {type(e).__name__}: {str(e)[:120]}")
-            return slug, (0, "")
-        finally:
-            try:
-                context.close()
-            except Exception:
-                pass
-            try:
-                browser.close()
-            except Exception:
-                pass
-
-
-def fetch_epg_playwright_batch(items: list[tuple[str, str]]) -> dict[str, tuple[int, str]]:
-    out = {}
-    try:
-        import playwright.sync_api  # noqa: F401
-    except ImportError:
-        return out
-
-    log(f"[webview] Running {len(items)} isolated browser contexts (2 parallel)...")
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        futures = {
-            pool.submit(_fetch_real_browser_source, slug, url): slug
-            for slug, url in items
-        }
-        for fut in as_completed(futures):
-            slug = futures[fut]
-            try:
-                res_slug, result = fut.result(timeout=45)
-                out[res_slug] = result
-                log(f"[webview] {res_slug} -> status {result[0]} (len={len(result[1])})")
-            except Exception as e:
-                out[slug] = (0, "")
-                log(f"[webview] {slug} -> timeout/error: {e}")
-    return out
-
-
-def build_channels_json(previous_json: dict) -> dict:
     channels_data = {}
-    blocked_items = []
+    for slug in CHANNEL_SLUGS:
+        channel_name = make_channel_name(slug)
+        matched_title = None
+        for cid in slug_to_cids[slug]:
+            if cid in live_by_cid:
+                matched_title = live_by_cid[cid]
+                break
 
-    log(f"[http] Fetching {len(URLS)} channels...")
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        futures = {
-            pool.submit(fetch_epg_requests, url): (slug, url)
-            for slug, url in URLS.items()
-        }
-        for fut in as_completed(futures):
-            slug, url = futures[fut]
-            status, html = fut.result()
-            title = extract_live_from_html(html)
-            channel_name = make_channel_name(slug)
+        if matched_title:
+            channels_data[slug] = {
+                "status": "live",
+                "title": matched_title,
+                "channel_name": channel_name,
+            }
+        elif previous_json.get(slug, {}).get("status") == "live":
+            channels_data[slug] = {
+                **previous_json[slug],
+                "stale": True,
+            }
+        else:
+            channels_data[slug] = {
+                "status": "offline",
+                "title": None,
+                "channel_name": channel_name,
+            }
 
-            if title:
-                channels_data[slug] = {
-                    "status": "live",
-                    "title": title,
-                    "channel_name": channel_name,
-                }
-            else:
-                channels_data[slug] = {
-                    "status": "offline",
-                    "title": None,
-                    "channel_name": channel_name,
-                    "debug_status": status,
-                }
-                if status in (403, 409, 429, 503, 0):
-                    blocked_items.append((slug, url))
-
-    if blocked_items and os.getenv("USE_PLAYWRIGHT_FALLBACK", "1") == "1":
-        pw_results = fetch_epg_playwright_batch(blocked_items)
-        for slug, (status, html) in pw_results.items():
-            title = extract_live_from_html(html)
-            channel_name = make_channel_name(slug)
-            if title:
-                channels_data[slug] = {
-                    "status": "live",
-                    "title": title,
-                    "channel_name": channel_name,
-                }
-            elif previous_json.get(slug, {}).get("status") == "live":
-                channels_data[slug] = {
-                    **previous_json[slug],
-                    "stale": True,
-                    "debug_status": status,
-                }
-            else:
-                channels_data[slug] = {
-                    "status": "offline",
-                    "title": None,
-                    "channel_name": channel_name,
-                    "debug_status": status,
-                }
-
-    return {slug: channels_data[slug] for slug in URLS}
+    return channels_data
 
 
 def parse_playlist_blocks(text: str) -> list[str]:
@@ -281,7 +168,7 @@ def parse_playlist_blocks(text: str) -> list[str]:
 
 def fetch_text_safe(url: str) -> str:
     try:
-        r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=20)
+        r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=25)
         return r.text if r.ok else ""
     except requests.RequestException:
         return ""
@@ -390,7 +277,14 @@ def main() -> None:
         except Exception:
             previous_json = {}
 
-    channels_data = build_channels_json(previous_json)
+    log(f"[epg] Downloading {EPG_GZ_URL} ...")
+    try:
+        xml_bytes = fetch_epg_xml(EPG_GZ_URL)
+        channels_data = build_channels_from_xmltv(xml_bytes, previous_json)
+    except Exception as e:
+        log(f"[epg-err] {type(e).__name__}: {e}")
+        channels_data = previous_json
+
     json_path.write_text(json.dumps(channels_data, indent=2, ensure_ascii=False), encoding="utf-8")
 
     m3u_text = build_m3u(channels_data)
