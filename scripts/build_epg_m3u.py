@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -37,11 +38,17 @@ PLAYLIST_URL = "https://mainplaylist.poonamchouhan076.workers.dev/"
 SONY_PLAYLIST_URL = "https://raw.githubusercontent.com/sportlive18/Sonyliv-Playlist-Autoupdate/refs/heads/main/sony.m3u"
 JIO_PLAYLIST_URL = "https://raw.githubusercontent.com/Prtstream820894/Jio-tv-playlist/refs/heads/main/playlist.m3u"
 
+USER_AGENT = (
+    "Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36"
+)
+
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language": "en-IN,en;q=0.9",
+    "User-Agent": USER_AGENT,
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language": "en-IN,en-US;q=0.9,en;q=0.8",
     "Referer": "https://www.epgschedule.com/",
+    "Upgrade-Insecure-Requests": "1",
 }
 
 
@@ -82,7 +89,7 @@ def fetch_epg_requests(url: str) -> tuple[int, str]:
         try:
             r = session.get(url, headers=HEADERS, timeout=15)
             if r.status_code in (409, 429) and attempt == 0:
-                time.sleep(1.0)
+                time.sleep(1.2)
                 continue
             return r.status_code, r.text if r.ok else ""
         except requests.RequestException:
@@ -91,7 +98,7 @@ def fetch_epg_requests(url: str) -> tuple[int, str]:
     return 0, ""
 
 
-def _fetch_single_webview(slug: str, url: str) -> tuple[str, tuple[int, str]]:
+def _fetch_real_browser_source(slug: str, url: str) -> tuple[str, tuple[int, str]]:
     from playwright.sync_api import sync_playwright
 
     blocked_hosts = (
@@ -105,14 +112,24 @@ def _fetch_single_webview(slug: str, url: str) -> tuple[str, tuple[int, str]]:
     with sync_playwright() as p:
         browser = p.chromium.launch(
             headless=True,
-            args=["--no-sandbox", "--disable-dev-shm-usage"],
+            args=[
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--disable-blink-features=AutomationControlled",
+            ],
         )
         context = browser.new_context(
-            user_agent=HEADERS["User-Agent"],
+            user_agent=USER_AGENT,
             locale="en-IN",
+            viewport={"width": 412, "height": 915},
+            is_mobile=True,
+            has_touch=True,
+        )
+        context.add_init_script(
+            "Object.defineProperty(navigator, 'webdriver', { get: () => undefined });"
         )
         page = context.new_page()
-        page.set_default_timeout(12000)
+        page.set_default_timeout(15000)
 
         def route_handler(route):
             req = route.request
@@ -126,12 +143,38 @@ def _fetch_single_webview(slug: str, url: str) -> tuple[str, tuple[int, str]]:
         page.route("**/*", route_handler)
 
         try:
-            resp = page.goto(url, wait_until="domcontentloaded", timeout=12000)
-            page.wait_for_timeout(500)
+            # 1) Pehle site ka home page open karke session/referer banate hain
+            try:
+                page.goto("https://www.epgschedule.com/", wait_until="domcontentloaded", timeout=12000)
+                page.wait_for_timeout(random.randint(400, 900))
+            except Exception:
+                pass
+
+            # 2) Channel page open karke rendered source read karte hain
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=15000)
+            page.wait_for_timeout(random.randint(700, 1300))
             status = resp.status if resp else 0
-            html = page.content()
-            return slug, (status, html)
-        except Exception:
+            source_html = page.evaluate("() => document.documentElement.outerHTML") or page.content()
+
+            # 3) Agar page abhi bhi block/empty lage toh view-source: URL try karte hain
+            if status in (0, 403, 409, 429, 503) or len(source_html) < 1000:
+                try:
+                    vs_page = context.new_page()
+                    vs_page.goto(f"view-source:{url}", wait_until="domcontentloaded", timeout=12000)
+                    vs_text = vs_page.evaluate(
+                        "() => document.body ? document.body.innerText : document.documentElement.innerText"
+                    )
+                    if vs_text and len(vs_text) > len(source_html):
+                        source_html = vs_text
+                        if status == 0:
+                            status = 200
+                    vs_page.close()
+                except Exception:
+                    pass
+
+            return slug, (status, source_html)
+        except Exception as e:
+            log(f"[webview-err] {slug}: {type(e).__name__}: {str(e)[:120]}")
             return slug, (0, "")
         finally:
             try:
@@ -151,18 +194,18 @@ def fetch_epg_playwright_batch(items: list[tuple[str, str]]) -> dict[str, tuple[
     except ImportError:
         return out
 
-    log(f"[webview] Running {len(items)} isolated WebViews (3 parallel)...")
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    log(f"[webview] Running {len(items)} isolated browser contexts (2 parallel)...")
+    with ThreadPoolExecutor(max_workers=2) as pool:
         futures = {
-            pool.submit(_fetch_single_webview, slug, url): slug
+            pool.submit(_fetch_real_browser_source, slug, url): slug
             for slug, url in items
         }
         for fut in as_completed(futures):
             slug = futures[fut]
             try:
-                res_slug, result = fut.result(timeout=25)
+                res_slug, result = fut.result(timeout=45)
                 out[res_slug] = result
-                log(f"[webview] {res_slug} -> status {result[0]}")
+                log(f"[webview] {res_slug} -> status {result[0]} (len={len(result[1])})")
             except Exception as e:
                 out[slug] = (0, "")
                 log(f"[webview] {slug} -> timeout/error: {e}")
@@ -238,7 +281,7 @@ def parse_playlist_blocks(text: str) -> list[str]:
 
 def fetch_text_safe(url: str) -> str:
     try:
-        r = requests.get(url, headers={"User-Agent": HEADERS["User-Agent"]}, timeout=20)
+        r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=20)
         return r.text if r.ok else ""
     except requests.RequestException:
         return ""
