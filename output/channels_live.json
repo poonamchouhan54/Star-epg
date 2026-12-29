@@ -1,0 +1,128 @@
+{
+  "star-sports-1-hd": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Star Sports 1 HD",
+    "debug_status": 0
+  },
+  "star-sports-1-hindi-hd": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Star Sports 1 Hindi HD",
+    "debug_status": 0
+  },
+  "star-sports-2-hd": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Star Sports 2 HD",
+    "debug_status": 0
+  },
+  "star-sports-2-hindi-hd": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Star Sports 2 Hindi HD",
+    "debug_status": 0
+  },
+  "star-sports-3": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Star Sports 3",
+    "debug_status": 0
+  },
+  "star-sports-khel": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Star Sports Khel",
+    "debug_status": 0
+  },
+  "dd-sports": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Dd Sports",
+    "debug_status": 0
+  },
+  "star-sports-select-1": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Star Sports Select 1",
+    "debug_status": 0
+  },
+  "star-sports-select-2": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Star Sports Select 2",
+    "debug_status": 409
+  },
+  "EUROSPORT HD": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Eurosport hd",
+    "debug_status": 0
+  },
+  "EUROSPORT SD": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Eurosport sd",
+    "debug_status": 0
+  },
+  "Sony sports 3 Hindi HD": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Sony sports 3 hindi hd",
+    "debug_status": 0
+  },
+  "Sony sports 1 HD": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Sony sports 1 hd",
+    "debug_status": 0
+  },
+  "Sony sports 2 HD": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Sony sports 2 hd",
+    "debug_status": 0
+  },
+  "Sony sports 5 HD": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Sony sports 5 hd",
+    "debug_status": 0
+  },
+  "Sony sports 4 Tamil": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Sony sports 4 tamil",
+    "debug_status": 0
+  },
+  "Sony sports 4 Telugu": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Sony sports 4 telugu",
+    "debug_status": 0
+  },
+  "Sony sports 4 Kannada": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Sony sports 4 kannada",
+    "debug_status": 0
+  },
+  "Unite8 Sports 2 HD": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Unite8 sports 2 hd",
+    "debug_status": 0
+  },
+  "Unite8 Sports 1 HD": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Unite8 sports 1 hd",
+    "debug_status": 0
+  },
+  "dd-sports-1": {
+    "status": "offline",
+    "title": null,
+    "channel_name": "Dd Sports 1",
+    "debug_status": 0
+  }
+}
