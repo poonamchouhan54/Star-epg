@@ -2,13 +2,31 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Khelo India Beach Games",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-beach-games-450188708a5e.png"
+    "title": "Asian Open Short Track Speed Skating Trophy",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-asian-open-short-track-speed-ska-a2de8f88c2ec.png"
+  },
+  "653": {
+    "status": "live",
+    "channel_name": "News18 Kannada",
+    "title": "30 Minutes 30 News Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18kannada-news18-kannada-30-minutes-30-news-live-41e2a15fe555.png"
+  },
+  "696": {
+    "status": "live",
+    "channel_name": "News18 Odia",
+    "title": "News 18 Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-news-18-live-5ef3b17f5ec9.png"
   },
   "875": {
     "status": "live",
     "channel_name": "Eurosport HD",
     "title": "Big Bash League Cricket",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png"
+  },
+  "965": {
+    "status": "live",
+    "channel_name": "News18 Kerala",
+    "title": "Spot Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18kerala-news18-kerala-spot-live-35b09f1bd82e.png"
   }
 }
