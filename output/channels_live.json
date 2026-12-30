@@ -2,25 +2,25 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Khelo India Youth Games Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-youth-games-highligh-62e794580050.png"
+    "title": "The Great Indian Cricket Show",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png"
   },
-  "729": {
+  "696": {
     "status": "live",
-    "channel_name": "Sun Gemini Comedy",
-    "title": "Koruko Comedy - Live Callers",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminicomedy-sun-gemini-comedy-koruko-comedy-live-calle-530843ef8a66.png"
-  },
-  "747": {
-    "status": "live",
-    "channel_name": "Sun Surya Music",
-    "title": "Namasthe Keralam Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sunsuryamusic-sun-surya-music-namasthe-keralam-live-5dec9253101b.png"
+    "channel_name": "News18 Odia",
+    "title": "News 18 Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-news-18-live-5ef3b17f5ec9.png"
   },
   "875": {
     "status": "live",
     "channel_name": "Eurosport HD",
     "title": "Test Cricket",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-test-cricket-a2706b666eee.png"
+  },
+  "898": {
+    "status": "live",
+    "channel_name": "Sun Gemini Music HD",
+    "title": "Super Hit Mornings-Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminimusichd-sun-gemini-music-hd-super-hit-mornings-liv-85ca46bf84b7.png"
   }
 }
