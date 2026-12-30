@@ -2,19 +2,7 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Champions of the Future",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-champions-of-the-future-e62436fa2360.png"
-  },
-  "499": {
-    "status": "live",
-    "channel_name": "News Nation",
-    "title": "Lie Detector Test",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/newsnation-news-nation-lie-detector-test-924338e87a83.png"
-  },
-  "965": {
-    "status": "live",
-    "channel_name": "News18 Kerala",
-    "title": "Live 6 Pm",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18kerala-news18-kerala-live-6-pm-c11c6fa86fda.png"
+    "title": "National Games",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-national-games-2ee2b04c80d2.png"
   }
 }
