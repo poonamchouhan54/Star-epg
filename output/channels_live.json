@@ -2,25 +2,19 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Birsa Munda Football Cup - 2026",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-birsa-munda-football-cup-2026-819117e30cfb.png"
+    "title": "Khelo India Youth Games",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-youth-games-a180fd705e61.png"
   },
   "657": {
     "status": "live",
     "channel_name": "Zee Business",
-    "title": "Commodities Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/zeebusiness-zee-business-commodities-live-7c97bd91424e.png"
+    "title": "News Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/zeebusiness-zee-business-news-live-1fa9c59eacc8.png"
   },
-  "747": {
+  "965": {
     "status": "live",
-    "channel_name": "Sun Surya Music",
-    "title": "Jackpot Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sunsuryamusic-sun-surya-music-jackpot-live-f8a50c8cff31.png"
-  },
-  "898": {
-    "status": "live",
-    "channel_name": "Sun Gemini Music HD",
-    "title": "Hello Darling - Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminimusichd-sun-gemini-music-hd-hello-darling-live-0a9c1fa2ad11.png"
+    "channel_name": "News18 Kerala",
+    "title": "Live 6 Pm",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18kerala-news18-kerala-live-6-pm-c11c6fa86fda.png"
   }
 }
