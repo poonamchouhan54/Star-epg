@@ -5,16 +5,10 @@
     "title": "Khelo India Beach Games",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-beach-games-450188708a5e.png"
   },
-  "696": {
-    "status": "live",
-    "channel_name": "News18 Odia",
-    "title": "Odisha Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-odisha-live-6a88b6562130.png"
-  },
   "875": {
     "status": "live",
     "channel_name": "Eurosport HD",
-    "title": "WWE's Greatest Moments",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-wwe-s-greatest-moments-b33096a02c8a.png"
+    "title": "Big Bash League Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png"
   }
 }
