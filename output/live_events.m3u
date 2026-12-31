@@ -1,8 +1,13 @@
 #EXTM3U
 
-#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khel-swasthya-aur-shiksha-a779aff30fe7.png",Khel, Swasthya Aur Shiksha
+#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png",The Great Indian Cricket Show
 #EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8
+
+#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-news-18-live-5ef3b17f5ec9.png",News 18 Live
+#EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
+#EXTHTTP:{"Cookie":"hdntl=exp=1798761666~acl=%2f*~id=a6cb80ce237e34458f0853138c3ed60e~data=hdntl~hmac=5b7d197f05b90e76c1bd4b44b118d5abbfa7ee06b5e05b9f991ab15954446d9f","Origin":"https://www.hotstar.com","Referer":"https://www.hotstar.com/"}
+https://jcevents.hotstar.com/bpk-tv/JS_News18Odia/JioHotstar/JS_News18Odia.m3u8
 
 #EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png",Big Bash League Cricket
 #KODIPROP:inputstream.adaptive.license_type=clearkey
@@ -11,7 +16,7 @@ https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/in
 #KODIPROP:inputstream.adaptive.manifest.type=mpd
 https://wbd.skandha.tv/EuroSport_HD/EuroSport_HD.isml/.mpd
 
-#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18kerala-news18-kerala-spot-live-35b09f1bd82e.png",Spot Live
-#EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
-#EXTHTTP:{"Cookie":"hdntl=exp=1798761666~acl=%2f*~id=a6cb80ce237e34458f0853138c3ed60e~data=hdntl~hmac=5b7d197f05b90e76c1bd4b44b118d5abbfa7ee06b5e05b9f991ab15954446d9f","Origin":"https://www.hotstar.com","Referer":"https://www.hotstar.com/"}
-https://jcevents.hotstar.com/bpk-tv/JS_News18Kerala/JioHotstar/JS_News18Kerala.m3u8
+#EXTINF:-1 tvg-id="9883908" tvg-name="Sun Gemini Music HD" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminimusichd-sun-gemini-music-hd-hello-darling-live-0a9c1fa2ad11.png" group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨",Hello Darling - Live
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=bc11426c94d64fa0bee4087d8a7c31ad:b67463c87e818c10ab0eb07b41170e53
+https://d1iwj24qiokrul.cloudfront.net/live/media/Sun_Gemini_Music_HD/dash/Sun_Gemini_Music_HD.mpd
