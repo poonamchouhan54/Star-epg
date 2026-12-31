@@ -2,8 +2,14 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "The Great Indian Cricket Show",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png"
+    "title": "World Para Athletics Championship Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-world-para-athletics-championshi-0149d2bb9daf.png"
+  },
+  "717": {
+    "status": "live",
+    "channel_name": "News18 Bangla",
+    "title": "Newsroom Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18bangla-news18-bangla-newsroom-live-cf6d94ed814f.png"
   },
   "875": {
     "status": "live",
