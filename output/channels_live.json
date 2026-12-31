@@ -2,19 +2,7 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Khelo India Youth Games Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-youth-games-highligh-62e794580050.png"
-  },
-  "499": {
-    "status": "live",
-    "channel_name": "News Nation",
-    "title": "Lie Detector Test",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/newsnation-news-nation-lie-detector-test-924338e87a83.png"
-  },
-  "965": {
-    "status": "live",
-    "channel_name": "News18 Kerala",
-    "title": "Live 6 Pm",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18kerala-news18-kerala-live-6-pm-c11c6fa86fda.png"
+    "title": "Elite Delhi State Boxing Championship",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-elite-delhi-state-boxing-champio-4d57499de122.png"
   }
 }
