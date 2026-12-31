@@ -5,16 +5,10 @@
     "title": "Elite Delhi State Boxing Championship",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-elite-delhi-state-boxing-champio-4d57499de122.png"
   },
-  "696": {
-    "status": "live",
-    "channel_name": "News18 Odia",
-    "title": "Odisha Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-odisha-live-6a88b6562130.png"
-  },
   "875": {
     "status": "live",
     "channel_name": "Eurosport HD",
-    "title": "MMA",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-mma-24e81aa25f86.png"
+    "title": "Big Bash League Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png"
   }
 }
