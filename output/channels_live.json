@@ -4,17 +4,5 @@
     "channel_name": "DD Sports",
     "title": "Khelo India University Games",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-university-games-968530426e01.png"
-  },
-  "717": {
-    "status": "live",
-    "channel_name": "News18 Bangla",
-    "title": "Newsroom Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18bangla-news18-bangla-newsroom-live-cf6d94ed814f.png"
-  },
-  "875": {
-    "status": "live",
-    "channel_name": "Eurosport HD",
-    "title": "Big Cricket League",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-cricket-league-657ab5bcd813.png"
   }
 }
