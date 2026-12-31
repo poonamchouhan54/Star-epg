@@ -4,21 +4,6 @@
 #EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8
 
-#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18rajasthan-news18-rajasthan-rajasthan-live-11b76f2a5767.png",Rajasthan Live
-#EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
-#EXTHTTP:{"Cookie":"hdntl=exp=1798761666~acl=%2f*~id=a6cb80ce237e34458f0853138c3ed60e~data=hdntl~hmac=5b7d197f05b90e76c1bd4b44b118d5abbfa7ee06b5e05b9f991ab15954446d9f","Origin":"https://www.hotstar.com","Referer":"https://www.hotstar.com/"}
-https://jcevents.hotstar.com/bpk-tv/JS_News18Rajasthan/JioHotstar/JS_News18Rajasthan.m3u8
-
-#EXTINF:-1 tvg-id="9825964" tvg-name="Zee Business" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/zeebusiness-zee-business-news-live-1fa9c59eacc8.png" group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨",News Live
-#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=000b916d60c142c0bc8720ea641b20cb:e7415817ac7a9f8c590919fc3dc6dbc1
-https://d1iwj24qiokrul.cloudfront.net/live/media/Zee_Business/dash/Zee_Business.mpd
-
-#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-news-18-live-5ef3b17f5ec9.png",News 18 Live
-#EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
-#EXTHTTP:{"Cookie":"hdntl=exp=1798761666~acl=%2f*~id=a6cb80ce237e34458f0853138c3ed60e~data=hdntl~hmac=5b7d197f05b90e76c1bd4b44b118d5abbfa7ee06b5e05b9f991ab15954446d9f","Origin":"https://www.hotstar.com","Referer":"https://www.hotstar.com/"}
-https://jcevents.hotstar.com/bpk-tv/JS_News18Odia/JioHotstar/JS_News18Odia.m3u8
-
 #EXTINF:-1 tvg-id="9883901" tvg-name="Sun Gemini Comedy" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminicomedy-sun-gemini-comedy-koruko-comedy-live-calle-530843ef8a66.png" group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨",Koruko Comedy - Live Callers
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
 #KODIPROP:inputstream.adaptive.license_key=489c249d6e4e40b6a241db1fed9214be:c17b234799eef830c894a4cfa8648ff0
