@@ -1,13 +1,18 @@
 #EXTM3U
 
-#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-tribal-games-15a9e47d67bd.png",Khelo India Tribal Games
+#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-national-games-2ee2b04c80d2.png",National Games
 #EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/b17adfe543354fdd8d189b110617cddd/index.m3u8
 
-#EXTINF:-1 tvg-id="9883901" tvg-name="Sun Gemini Comedy" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminicomedy-sun-gemini-comedy-koruko-comedy-live-calle-530843ef8a66.png" group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨",Koruko Comedy - Live Callers
+#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-odisha-live-6a88b6562130.png",Odisha Live
+#EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
+#EXTHTTP:{"Cookie":"hdntl=exp=1798761666~acl=%2f*~id=a6cb80ce237e34458f0853138c3ed60e~data=hdntl~hmac=5b7d197f05b90e76c1bd4b44b118d5abbfa7ee06b5e05b9f991ab15954446d9f","Origin":"https://www.hotstar.com","Referer":"https://www.hotstar.com/"}
+https://jcevents.hotstar.com/bpk-tv/JS_News18Odia/JioHotstar/JS_News18Odia.m3u8
+
+#EXTINF:-1 tvg-id="9883897" tvg-name="Sun Surya Music" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sunsuryamusic-sun-surya-music-jackpot-live-f8a50c8cff31.png" group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨",Jackpot Live
 #KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
-#KODIPROP:inputstream.adaptive.license_key=489c249d6e4e40b6a241db1fed9214be:c17b234799eef830c894a4cfa8648ff0
-https://d1iwj24qiokrul.cloudfront.net/live/media/Sun_Gemini_Comedy/dash/Sun_Gemini_Comedy.mpd
+#KODIPROP:inputstream.adaptive.license_key=67436b18c21441679b9a4b1389776a0d:32335a5e24fddc6f84c08de0c487ca88
+https://d1iwj24qiokrul.cloudfront.net/live/media/Sun_Surya_Music/dash/Sun_Surya_Music.mpd
 
 #EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png",Big Bash League Cricket
 #KODIPROP:inputstream.adaptive.license_type=clearkey
@@ -15,3 +20,8 @@ https://d1iwj24qiokrul.cloudfront.net/live/media/Sun_Gemini_Comedy/dash/Sun_Gemi
 #KODIPROP:inputstream=inputstream.adaptive
 #KODIPROP:inputstream.adaptive.manifest.type=mpd
 https://wbd.skandha.tv/EuroSport_HD/EuroSport_HD.isml/.mpd
+
+#EXTINF:-1 tvg-id="9883908" tvg-name="Sun Gemini Music HD" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminimusichd-sun-gemini-music-hd-hello-darling-live-0a9c1fa2ad11.png" group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨",Hello Darling - Live
+#KODIPROP:inputstream.adaptive.license_type=org.w3.clearkey
+#KODIPROP:inputstream.adaptive.license_key=bc11426c94d64fa0bee4087d8a7c31ad:b67463c87e818c10ab0eb07b41170e53
+https://d1iwj24qiokrul.cloudfront.net/live/media/Sun_Gemini_Music_HD/dash/Sun_Gemini_Music_HD.mpd
