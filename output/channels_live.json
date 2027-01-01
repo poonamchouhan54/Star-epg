@@ -2,8 +2,14 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Elite Delhi State Boxing Championship",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-elite-delhi-state-boxing-champio-4d57499de122.png"
+    "title": "The Great Indian Cricket Show",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png"
+  },
+  "696": {
+    "status": "live",
+    "channel_name": "News18 Odia",
+    "title": "News 18 Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-news-18-live-5ef3b17f5ec9.png"
   },
   "875": {
     "status": "live",
@@ -11,11 +17,11 @@
     "title": "Big Bash League Cricket",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png"
   },
-  "965": {
+  "898": {
     "status": "live",
-    "channel_name": "News18 Kerala",
-    "title": "Spot Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18kerala-news18-kerala-spot-live-35b09f1bd82e.png"
+    "channel_name": "Sun Gemini Music HD",
+    "title": "Hello Darling - Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminimusichd-sun-gemini-music-hd-hello-darling-live-0a9c1fa2ad11.png"
   },
   "1294": {
     "status": "live",
