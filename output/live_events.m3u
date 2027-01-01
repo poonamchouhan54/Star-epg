@@ -23,17 +23,17 @@ https://wbd.skandha.tv/EuroSport_HD/EuroSport_HD.isml/.mpd
 #KODIPROP:inputstream.adaptive.manifest.type=mpd
 https://wbd.skandha.tv/EuroSport_HD/EuroSport_HD.isml/.mpd
 
-#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-tata-ipl-highlights-51cdecf14d5e.png",TATA IPL Highlights
+#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-tata-ipl-2026-gen-next-b519d157325d.png",TATA IPL 2026 Gen-Next - Top Performances
 #EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
 #EXTHTTP:{"Cookie":"hdntl=exp=1798891260~acl=%2f*~id=87e065284519dca689d4ff2ac1428fc4~data=hdntl~hmac=bcf88de4902c95badfef73adf4962a29de231ddb931e6322766aa2c79f79b256","Origin":"https://www.hotstar.com","Referer":"https://www.hotstar.com/"}
 https://jcevents.hotstar.com/bpk-tv/082c75fa2fec61647e9192140d488d30/JioHotstar/082c75fa2fec61647e9192140d488d30.m3u8
 
-#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-tata-ipl-highlights-c0420e1b567c.png",TATA IPL Highlights
+#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-tata-ipl-2026-gen-n-5ba06478b5c7.png",TATA IPL 2026 Gen-Next - Top Performances
 #EXTVLCOPT:http-user-agent=Hotstar;in.startv.hotstar/25.02.24.8.11169 (Android/15)
 #EXTHTTP:{"Cookie":"hdntl=exp=1798891260~acl=%2f*~id=87e065284519dca689d4ff2ac1428fc4~data=hdntl~hmac=bcf88de4902c95badfef73adf4962a29de231ddb931e6322766aa2c79f79b256","Origin":"https://www.hotstar.com","Referer":"https://www.hotstar.com/"}
 https://jcevents.hotstar.com/bpk-tv/082c75fa2fec61647e9192140d488d30/JioHotstar/082c75fa2fec61647e9192140d488d30.m3u8
 
-#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-icc-under-19-world-cup-cr-11a8eca47242.png",ICC Under-19 World Cup Cricket
+#EXTINF:-1 group-title="✨✦ʟɪᴠᴇ ᴇᴠᴇɴᴛꜱ✦✨" tvg-logo="https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-tata-wpl-highlights-73a46eb2a745.png",TATA WPL Highlights
 #KODIPROP:inputstream.adaptive.license_type=clearkey
 #KODIPROP:inputstream.adaptive.license_key=c57bd6cb156c47c1bf86a6c4171d0000:e75d26242c9944aeb91e055d0f29ee4b
 #KODIPROP:inputstream=inputstream.adaptive
