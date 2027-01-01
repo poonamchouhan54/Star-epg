@@ -5,10 +5,40 @@
     "title": "I-League Highlights",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-i-league-highlights-505d0f66e6cd.png"
   },
+  "499": {
+    "status": "live",
+    "channel_name": "News Nation",
+    "title": "Lie Detector Test",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/newsnation-news-nation-lie-detector-test-924338e87a83.png"
+  },
   "965": {
     "status": "live",
     "channel_name": "News18 Kerala",
     "title": "Live 6 Pm",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18kerala-news18-kerala-live-6-pm-c11c6fa86fda.png"
+  },
+  "1985": {
+    "status": "live",
+    "channel_name": "Star Sports 2 Hindi",
+    "title": "Jai Ho 2023 - IND In Aus",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-jai-ho-2023-ind-in-aus-22794f714ba7.png"
+  },
+  "1984": {
+    "status": "live",
+    "channel_name": "Star Sports 2 Hindi HD",
+    "title": "Jai Ho 2023 - IND In Aus",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-jai-ho-2023-ind-in--ef32c9a6c358.png"
+  },
+  "1998": {
+    "status": "live",
+    "channel_name": "Star Sports Khel",
+    "title": "T20 Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-t20-cricket-f8e02fcb12f3.png"
+  },
+  "2853": {
+    "status": "live",
+    "channel_name": "Star Sports 2 Tamil",
+    "title": "One-Day International Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-one-day-international--6f52b26c0b10.png"
   }
 }
