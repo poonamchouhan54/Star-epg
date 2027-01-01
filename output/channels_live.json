@@ -2,13 +2,25 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Khelo India Tribal Games",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-tribal-games-15a9e47d67bd.png"
+    "title": "Khelo India Winter Games Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-winter-games-highlig-d0952131e750.png"
   },
-  "657": {
+  "531": {
     "status": "live",
-    "channel_name": "Zee Business",
-    "title": "Share Bazaar Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/zeebusiness-zee-business-share-bazaar-live-514965579487.png"
+    "channel_name": "News18 Rajasthan",
+    "title": "Rajasthan Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18rajasthan-news18-rajasthan-rajasthan-live-11b76f2a5767.png"
+  },
+  "729": {
+    "status": "live",
+    "channel_name": "Sun Gemini Comedy",
+    "title": "Koruko Comedy - Live Callers",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminicomedy-sun-gemini-comedy-koruko-comedy-live-calle-530843ef8a66.png"
+  },
+  "747": {
+    "status": "live",
+    "channel_name": "Sun Surya Music",
+    "title": "Namasthe Keralam Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sunsuryamusic-sun-surya-music-namasthe-keralam-live-5dec9253101b.png"
   }
 }
