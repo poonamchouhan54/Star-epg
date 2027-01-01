@@ -67,26 +67,6 @@ SPORT_THEMES = {
         "pill_text": (255, 206, 26),
         "keywords": ["wwe", "aew", "ufc", "mma", "wrestling", "raw", "smackdown", "nxt"],
     },
-    "news": {
-        "label": "NEWS",
-        "emoji": "📰",
-        "bg_inner": (30, 86, 158),
-        "bg_outer": (9, 20, 44),
-        "badge_fill": (204, 34, 50),
-        "ring": (235, 240, 250),
-        "pill_text": (255, 220, 110),
-        "keywords": ["news", "aaj tak", "republic", "ndtv", "cnn", "bbc", "times now", "india tv", "zee news", "news18", "headline"],
-    },
-    "movies": {
-        "label": "MOVIES",
-        "emoji": "🎬",
-        "bg_inner": (118, 42, 148),
-        "bg_outer": (24, 9, 38),
-        "badge_fill": (180, 42, 92),
-        "ring": (245, 196, 64),
-        "pill_text": (255, 215, 120),
-        "keywords": ["movie", "movies", "cinema", "film", "box office", "hbo", "star gold", "sony max", "zee cinema"],
-    },
     "default": {
         "label": "SPORTS",
         "emoji": "🏏🏐🏑",
@@ -123,10 +103,6 @@ COUNTRY_META = {
 
 def detect_sport(title: str, channel_name: str = "") -> str:
     text = f" {title} {channel_name} ".lower()
-    if re.search(r"\b(news|news18|aaj tak|ndtv|republic|bbc|cnn|times now|zee news|india tv)\b", text):
-        return "news"
-    if re.search(r"\b(movie|movies|cinema|film|box office|star gold|sony max|zee cinema)\b", text):
-        return "movies"
     for sport in ("cricket", "football", "kabaddi", "tennis", "wrestling"):
         cfg = SPORT_THEMES[sport]
         if any(kw in text for kw in cfg["keywords"]):
@@ -190,9 +166,9 @@ def _shift_rgb(rgb: tuple[int, int, int], shift: int) -> tuple[int, int, int]:
 def make_radial_bg(size: int, sport: str, seed_text: str = "") -> Image.Image:
     cfg = SPORT_THEMES.get(sport, SPORT_THEMES["default"])
     digest = hashlib.md5(f"{sport}:{seed_text}".encode("utf-8")).digest()
-    shift = (digest[0] % 37) - 18  # -18..+18 subtle per-event variation
-    cx_mul = 0.36 + (digest[1] % 29) / 100.0  # 0.36..0.64
-    cy_mul = 0.34 + (digest[2] % 25) / 100.0  # 0.34..0.58
+    shift = (digest[0] % 37) - 18
+    cx_mul = 0.36 + (digest[1] % 29) / 100.0
+    cy_mul = 0.34 + (digest[2] % 25) / 100.0
 
     c_inner = _shift_rgb(cfg["bg_inner"], shift)
     c_outer = _shift_rgb(cfg["bg_outer"], shift // 2)
@@ -214,7 +190,6 @@ def make_radial_bg(size: int, sport: str, seed_text: str = "") -> Image.Image:
                 255,
             )
 
-    # Subtle diagonal sheen / glow lines for distinct look per card
     overlay = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     od = ImageDraw.Draw(overlay)
     angle_offset = (digest[3] % 220) + 80
