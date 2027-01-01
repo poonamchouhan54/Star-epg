@@ -20,13 +20,13 @@
   "1998": {
     "status": "live",
     "channel_name": "Star Sports Khel",
-    "title": "TATA IPL Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-tata-ipl-highlights-47fa5cd504d6.png"
+    "title": "Top Knocks",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-top-knocks-d0d02bfa9f59.png"
   },
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "ICC Under-19 World Cup Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-icc-under-19-world-cup-9194a585cb2b.png"
+    "title": "One-Day International Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-one-day-international--6f52b26c0b10.png"
   }
 }
