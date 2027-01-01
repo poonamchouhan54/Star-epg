@@ -12,7 +12,7 @@ import requests
 
 from sport_logos import build_sport_logo, make_logo_filename
 
-EPG_GZ_URL = os.getenv("EPG_GZ_URL", "https://avkb.short.gy/epg.xml.gz")
+EPG_GZ_URL = os.getenv("EPG_GZ_URL", "https://avkb.short.gy/jioepg.xml.gz")
 
 PLAYLIST_URL = "https://mainplaylist.poonamchouhan076.workers.dev/"
 SONY_PLAYLIST_URL = "https://raw.githubusercontent.com/sportlive18/Sonyliv-Playlist-Autoupdate/refs/heads/main/sony.m3u"
