@@ -11,10 +11,22 @@
     "title": "News 18 Live",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-news-18-live-5ef3b17f5ec9.png"
   },
+  "875": {
+    "status": "live",
+    "channel_name": "Eurosport HD",
+    "title": "Big Bash League Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png"
+  },
   "898": {
     "status": "live",
     "channel_name": "Sun Gemini Music HD",
     "title": "Super Hit Mornings-Live",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminimusichd-sun-gemini-music-hd-super-hit-mornings-liv-85ca46bf84b7.png"
+  },
+  "1294": {
+    "status": "live",
+    "channel_name": "Eurosport",
+    "title": "Big Bash League Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-big-bash-league-cricket-565b96d87b19.png"
   }
 }
