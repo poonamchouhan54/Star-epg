@@ -2,8 +2,20 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Khel, Swasthya Aur Shiksha",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khel-swasthya-aur-shiksha-a779aff30fe7.png"
+    "title": "The Great Indian Cricket Show",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png"
+  },
+  "875": {
+    "status": "live",
+    "channel_name": "Eurosport HD",
+    "title": "Eredivisie Soccer",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-eredivisie-soccer-68bf0a9f73e7.png"
+  },
+  "1294": {
+    "status": "live",
+    "channel_name": "Eurosport",
+    "title": "Eredivisie Soccer",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-eredivisie-soccer-0d1125a8392c.png"
   },
   "1985": {
     "status": "live",
