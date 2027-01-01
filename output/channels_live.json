@@ -8,14 +8,14 @@
   "1985": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi",
-    "title": "Top Knocks",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-top-knocks-3bf19263a6eb.png"
+    "title": "The World Cup Years",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-the-world-cup-years-04818e7c1917.png"
   },
   "1984": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi HD",
-    "title": "Top Knocks",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-top-knocks-6b674f5939a6.png"
+    "title": "The World Cup Years",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-the-world-cup-years-98772cb6bf20.png"
   },
   "1998": {
     "status": "live",
@@ -26,7 +26,7 @@
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "ICC Men's T20 Cricket World Cup Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-icc-men-s-t20-cricket--7d5063d44df3.png"
+    "title": "ICC Under-19 World Cup Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-icc-under-19-world-cup-9194a585cb2b.png"
   }
 }
