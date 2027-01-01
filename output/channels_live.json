@@ -2,20 +2,14 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "The Great Indian Cricket Show",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png"
+    "title": "Billie Jean King Cup Tennis",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-billie-jean-king-cup-tennis-087b58cae640.png"
   },
   "875": {
     "status": "live",
     "channel_name": "Eurosport HD",
     "title": "Big Bash League Cricket",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png"
-  },
-  "898": {
-    "status": "live",
-    "channel_name": "Sun Gemini Music HD",
-    "title": "Super Hit Mornings-Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminimusichd-sun-gemini-music-hd-super-hit-mornings-liv-85ca46bf84b7.png"
   },
   "1294": {
     "status": "live",
