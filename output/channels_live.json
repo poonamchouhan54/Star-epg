@@ -2,20 +2,8 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "I-League Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-i-league-highlights-505d0f66e6cd.png"
-  },
-  "499": {
-    "status": "live",
-    "channel_name": "News Nation",
-    "title": "Lie Detector Test",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/newsnation-news-nation-lie-detector-test-924338e87a83.png"
-  },
-  "965": {
-    "status": "live",
-    "channel_name": "News18 Kerala",
-    "title": "Live 6 Pm",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18kerala-news18-kerala-live-6-pm-c11c6fa86fda.png"
+    "title": "1st World Yogasana Championship-2026",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-1st-world-yogasana-championship--0da39454aee0.png"
   },
   "1985": {
     "status": "live",
@@ -38,7 +26,7 @@
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-one-day-international--6f52b26c0b10.png"
+    "title": "All Time XI - BGT Series 2026",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-all-time-xi-bgt-series-06bd10f576b9.png"
   }
 }
