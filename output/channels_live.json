@@ -2,8 +2,14 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "The Great Indian Cricket Show",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png"
+    "title": "Sports Dugout",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-sports-dugout-57f129ce2fa0.png"
+  },
+  "717": {
+    "status": "live",
+    "channel_name": "News18 Bangla",
+    "title": "Newsroom Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18bangla-news18-bangla-newsroom-live-cf6d94ed814f.png"
   },
   "875": {
     "status": "live",
@@ -20,25 +26,25 @@
   "1985": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi",
-    "title": "ICC Under-19 World Cup Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-icc-under-19-world-cup-b5fbc5d1405e.png"
+    "title": "TATA WPL Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-tata-wpl-highlights-a57288dec214.png"
   },
   "1984": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi HD",
-    "title": "ICC Under-19 World Cup Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-icc-under-19-world--f45bc4f74245.png"
+    "title": "TATA WPL Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-tata-wpl-highlights-c55222b80970.png"
   },
   "1998": {
     "status": "live",
     "channel_name": "Star Sports Khel",
-    "title": "ICC Men's T20 Cricket World Cup Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-icc-men-s-t20-cricket-wor-9be9f9f09c3a.png"
+    "title": "Top Knocks",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-top-knocks-d0d02bfa9f59.png"
   },
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "Test Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-test-cricket-5c16c624e48f.png"
+    "title": "One-Day International Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-one-day-international--6f52b26c0b10.png"
   }
 }
