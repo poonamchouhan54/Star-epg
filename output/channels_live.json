@@ -5,12 +5,6 @@
     "title": "The Champions of the Future",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-champions-of-the-future-8c7fa2e944da.png"
   },
-  "717": {
-    "status": "live",
-    "channel_name": "News18 Bangla",
-    "title": "Newsroom Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18bangla-news18-bangla-newsroom-live-cf6d94ed814f.png"
-  },
   "875": {
     "status": "live",
     "channel_name": "Eurosport HD",
@@ -26,31 +20,31 @@
   "1984": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi HD",
-    "title": "T20 Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-t20-cricket-6df93eca4659.png"
+    "title": "TATA WPL Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-tata-wpl-highlights-c55222b80970.png"
   },
   "1985": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi",
-    "title": "T20 Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-t20-cricket-6a677b991f5c.png"
+    "title": "TATA WPL Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-tata-wpl-highlights-a57288dec214.png"
   },
   "1998": {
     "status": "live",
     "channel_name": "Star Sports Khel",
-    "title": "Jai Ho 2023 - IND In Aus",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-jai-ho-2023-ind-in-aus-6160a449144d.png"
+    "title": "T20 Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-t20-cricket-f8e02fcb12f3.png"
   },
   "2852": {
     "status": "live",
     "channel_name": "Star Sports 2 Telugu",
-    "title": "TATA WPL Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-tata-wpl-highlights-12d338250935.png"
+    "title": "One-Day International Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-one-day-international-ced10fff597f.png"
   },
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "TATA WPL Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-tata-wpl-highlights-bad77b217bb9.png"
+    "title": "T20 Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-t20-cricket-2d0083a1e30b.png"
   }
 }
