@@ -1,17 +1,8 @@
 {
-  "Star.Sports.Khel.in": {
-    "status": "live",
-    "quality": "SD/WITHOUT-HD",
-    "ist_time": "2027-01-02 16:40:32 IST",
-    "channel_name": "Star Sports Khel",
-    "title": "Live - Vijay Hazare Trophy",
-    "clean_title": "Vijay Hazare Trophy",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sports-star-sports-khel-live-vijay-hazare-trophy-6ba44ea62f7d.png"
-  },
   "Eurosport.in": {
     "status": "live",
     "quality": "HD",
-    "ist_time": "2027-01-02 16:40:32 IST",
+    "ist_time": "2027-01-02 16:45:29 IST",
     "channel_name": "Eurosport",
     "title": "Live - Big Bash League Cricket",
     "clean_title": "Big Bash League Cricket",
