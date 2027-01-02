@@ -2,14 +2,8 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "I-League Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-i-league-highlights-505d0f66e6cd.png"
-  },
-  "522": {
-    "status": "live",
-    "channel_name": "Sansad TV",
-    "title": "Sports Dugout",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sansadtv-sansad-tv-sports-dugout-aa0d630909d0.png"
+    "title": "Khelo India Youth Games",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-youth-games-a180fd705e61.png"
   },
   "729": {
     "status": "live",
@@ -20,14 +14,14 @@
   "1984": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi HD",
-    "title": "T20 Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-t20-cricket-6df93eca4659.png"
+    "title": "Cricket Fillers",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-cricket-fillers-3291f318f150.png"
   },
   "1985": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi",
-    "title": "T20 Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-t20-cricket-6a677b991f5c.png"
+    "title": "Cricket Fillers",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-cricket-fillers-c9692cb9773d.png"
   },
   "1998": {
     "status": "live",
@@ -38,13 +32,13 @@
   "2852": {
     "status": "live",
     "channel_name": "Star Sports 2 Telugu",
-    "title": "Cricket Fillers",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-cricket-fillers-6abf88aa0416.png"
+    "title": "T20 Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-t20-cricket-194de06f75e1.png"
   },
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "Cricket Fillers",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-cricket-fillers-e4544441b98d.png"
+    "title": "All Time XI - BGT Series 2026",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-all-time-xi-bgt-series-06bd10f576b9.png"
   }
 }
