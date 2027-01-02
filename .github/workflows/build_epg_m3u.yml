@@ -28,6 +28,11 @@ jobs:
       - name: Run EPG + M3U + Logos builder
         env:
           PYTHONUNBUFFERED: "1"
+          TZ: "Asia/Kolkata"
+          EPG_GZ_URL: "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz"
+          SPORTS_ONLY: "true"
+          REQUIRE_LIVE_PREFIX: "true"
+          PREFER_HD: "true"
           RAW_LOGO_BASE: "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/output/logos"
         run: python scripts/build_epg_m3u.py
 
