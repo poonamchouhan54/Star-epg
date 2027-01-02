@@ -1,8 +1,26 @@
 {
+  "STAR.SPORTS.3.in": {
+    "status": "live",
+    "quality": "SD/WITHOUT-HD",
+    "ist_time": "2027-01-02 20:15:39 IST",
+    "channel_name": "STAR SPORTS 3",
+    "title": "Live - English Premier League",
+    "clean_title": "English Premier League",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/football-star-sports-3-live-english-premier-league-166214b8a7fb.png"
+  },
+  "STAR.SPORTS.SELECT.2.in": {
+    "status": "live",
+    "quality": "SD/WITHOUT-HD",
+    "ist_time": "2027-01-02 20:15:39 IST",
+    "channel_name": "STAR SPORTS SELECT 2",
+    "title": "Live - English Premier League",
+    "clean_title": "English Premier League",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/football-star-sports-select-2-live-english-premier--dabbde299e2e.png"
+  },
   "Star.Sports.Khel.in": {
     "status": "live",
     "quality": "SD/WITHOUT-HD",
-    "ist_time": "2027-01-02 20:10:31 IST",
+    "ist_time": "2027-01-02 20:15:39 IST",
     "channel_name": "Star Sports Khel",
     "title": "Live - Indian Street Premier League T10 Cricket",
     "clean_title": "Indian Street Premier League T10 Cricket",
