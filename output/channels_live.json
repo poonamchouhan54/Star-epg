@@ -2,26 +2,38 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Khelo India Youth Games",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-youth-games-a180fd705e61.png"
+    "title": "The Great Indian Cricket Show",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png"
   },
-  "729": {
+  "696": {
     "status": "live",
-    "channel_name": "Sun Gemini Comedy",
-    "title": "Koruko Comedy - Live Callers",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminicomedy-sun-gemini-comedy-koruko-comedy-live-calle-530843ef8a66.png"
+    "channel_name": "News18 Odia",
+    "title": "News 18 Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-news-18-live-5ef3b17f5ec9.png"
+  },
+  "875": {
+    "status": "live",
+    "channel_name": "Eurosport HD",
+    "title": "WWE's Greatest Moments",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-wwe-s-greatest-moments-b33096a02c8a.png"
+  },
+  "1294": {
+    "status": "live",
+    "channel_name": "Eurosport",
+    "title": "WWE's Greatest Moments",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-wwe-s-greatest-moments-d8f373c414d5.png"
   },
   "1984": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi HD",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-one-day-internation-32c8ab9adb72.png"
+    "title": "BGT Best Picks",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-bgt-best-picks-838813e83bda.png"
   },
   "1985": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-one-day-international--208aaa9dd4e8.png"
+    "title": "BGT Best Picks",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-bgt-best-picks-a3cc86c19885.png"
   },
   "1998": {
     "status": "live",
@@ -32,13 +44,13 @@
   "2852": {
     "status": "live",
     "channel_name": "Star Sports 2 Telugu",
-    "title": "T20 Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-t20-cricket-194de06f75e1.png"
+    "title": "TATA WPL Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-tata-wpl-highlights-12d338250935.png"
   },
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "All Time XI - BGT Series 2026",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-all-time-xi-bgt-series-06bd10f576b9.png"
+    "title": "ODI Team of the Year",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-odi-team-of-the-year-b974a8183047.png"
   }
 }
