@@ -5,29 +5,17 @@
     "title": "Elite Delhi State Boxing Championship",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-elite-delhi-state-boxing-champio-4d57499de122.png"
   },
-  "657": {
-    "status": "live",
-    "channel_name": "Zee Business",
-    "title": "News Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/zeebusiness-zee-business-news-live-1fa9c59eacc8.png"
-  },
-  "696": {
-    "status": "live",
-    "channel_name": "News18 Odia",
-    "title": "Odisha Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-odisha-live-6a88b6562130.png"
-  },
   "875": {
     "status": "live",
     "channel_name": "Eurosport HD",
-    "title": "Hexagone MMA 48",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-hexagone-mma-48-c4fa1cb4eb4d.png"
+    "title": "Big Bash League Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png"
   },
   "1294": {
     "status": "live",
     "channel_name": "Eurosport",
-    "title": "Hexagone MMA 48",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-hexagone-mma-48-b7751cede0d8.png"
+    "title": "Big Bash League Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-big-bash-league-cricket-565b96d87b19.png"
   },
   "1751": {
     "status": "live",
@@ -38,14 +26,14 @@
   "1984": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi HD",
-    "title": "IDFC FIRST Bank IND vs ENG T20I 2025 Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-idfc-first-bank-ind-064969bae2dc.png"
+    "title": "One-Day International Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-one-day-internation-32c8ab9adb72.png"
   },
   "1985": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi",
-    "title": "IDFC FIRST Bank IND vs ENG T20I 2025 Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-idfc-first-bank-ind-vs-03d9d63fd604.png"
+    "title": "One-Day International Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-one-day-international--208aaa9dd4e8.png"
   },
   "1998": {
     "status": "live",
@@ -62,7 +50,7 @@
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-one-day-international--6f52b26c0b10.png"
+    "title": "T20I Team Of The Year",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-t20i-team-of-the-year-9492dac86dd6.png"
   }
 }
