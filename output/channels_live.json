@@ -2,38 +2,26 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Elite Delhi State Boxing Championship",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-elite-delhi-state-boxing-champio-4d57499de122.png"
-  },
-  "875": {
-    "status": "live",
-    "channel_name": "Eurosport HD",
-    "title": "Big Cricket League",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-cricket-league-657ab5bcd813.png"
-  },
-  "1294": {
-    "status": "live",
-    "channel_name": "Eurosport",
-    "title": "Big Cricket League",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-big-cricket-league-ad0d1f86c406.png"
+    "title": "Sports Dugout",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-sports-dugout-57f129ce2fa0.png"
   },
   "1984": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi HD",
-    "title": "T20 Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-t20-cricket-6df93eca4659.png"
+    "title": "IDFC First Bank India vs England Test 2024 Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-idfc-first-bank-ind-d5f23f92d98a.png"
   },
   "1985": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi",
-    "title": "T20 Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-t20-cricket-6a677b991f5c.png"
+    "title": "IDFC First Bank India vs England Test 2024 Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-idfc-first-bank-india--796ba9d62d2a.png"
   },
   "1998": {
     "status": "live",
     "channel_name": "Star Sports Khel",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-one-day-international-cri-bab51a7b7dd6.png"
+    "title": "Vijay Hazare Trophy",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-vijay-hazare-trophy-8f425cd9497f.png"
   },
   "2852": {
     "status": "live",
