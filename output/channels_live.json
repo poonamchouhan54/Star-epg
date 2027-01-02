@@ -5,23 +5,17 @@
     "title": "The Great Indian Cricket Show",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-the-great-indian-cricket-show-19331867d3de.png"
   },
-  "696": {
-    "status": "live",
-    "channel_name": "News18 Odia",
-    "title": "News 18 Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18odia-news18-odia-news-18-live-5ef3b17f5ec9.png"
-  },
   "875": {
     "status": "live",
     "channel_name": "Eurosport HD",
-    "title": "WWE's Greatest Moments",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-wwe-s-greatest-moments-b33096a02c8a.png"
+    "title": "Test Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-test-cricket-a2706b666eee.png"
   },
   "1294": {
     "status": "live",
     "channel_name": "Eurosport",
-    "title": "WWE's Greatest Moments",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-wwe-s-greatest-moments-d8f373c414d5.png"
+    "title": "Test Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-test-cricket-6126c194a7f6.png"
   },
   "1984": {
     "status": "live",
@@ -44,13 +38,13 @@
   "2852": {
     "status": "live",
     "channel_name": "Star Sports 2 Telugu",
-    "title": "T20 Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-t20-cricket-194de06f75e1.png"
+    "title": "Border-Gavaskar Trophy Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-border-gavaskar-troph-eb3d03817de5.png"
   },
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "T20 Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-t20-cricket-2d0083a1e30b.png"
+    "title": "Test Review",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-test-review-59e1d5578e96.png"
   }
 }
