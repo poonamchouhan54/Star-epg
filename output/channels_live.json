@@ -5,35 +5,35 @@
     "title": "2025 Billie Jean King Cup Tennis",
     "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-2025-billie-jean-king-cup-tennis-a987649a1d52.png"
   },
-  "657": {
+  "693": {
     "status": "live",
-    "channel_name": "Zee Business",
-    "title": "News Live",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/zeebusiness-zee-business-news-live-1fa9c59eacc8.png"
+    "channel_name": "News18 Bihar Jharkhand",
+    "title": "News Room Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18biharjharkhand-news18-bihar-jharkhand-news-room-live-0495f3a6643f.png"
   },
   "875": {
     "status": "live",
     "channel_name": "Eurosport HD",
-    "title": "Test Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-test-cricket-a2706b666eee.png"
+    "title": "Hexagone MMA 48",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-hexagone-mma-48-c4fa1cb4eb4d.png"
   },
   "1294": {
     "status": "live",
     "channel_name": "Eurosport",
-    "title": "Test Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-test-cricket-6126c194a7f6.png"
+    "title": "Hexagone MMA 48",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-hexagone-mma-48-b7751cede0d8.png"
   },
   "1984": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi HD",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-one-day-internation-32c8ab9adb72.png"
+    "title": "Cricket Fillers",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-cricket-fillers-3291f318f150.png"
   },
   "1985": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-one-day-international--208aaa9dd4e8.png"
+    "title": "Cricket Fillers",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-cricket-fillers-c9692cb9773d.png"
   },
   "1998": {
     "status": "live",
@@ -44,13 +44,13 @@
   "2852": {
     "status": "live",
     "channel_name": "Star Sports 2 Telugu",
-    "title": "Border-Gavaskar Trophy Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-border-gavaskar-troph-eb3d03817de5.png"
+    "title": "ICC Men's T20 Cricket World Cup Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-icc-men-s-t20-cricket-ff55d5531077.png"
   },
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "Test Review",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-test-review-59e1d5578e96.png"
+    "title": "ICC Men's T20 Cricket World Cup Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-icc-men-s-t20-cricket--7d5063d44df3.png"
   }
 }
