@@ -2,20 +2,32 @@
   "204": {
     "status": "live",
     "channel_name": "DD Sports",
-    "title": "Khelo India Winter Games Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-khelo-india-winter-games-highlig-d0952131e750.png"
+    "title": "I-League Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-i-league-highlights-505d0f66e6cd.png"
+  },
+  "522": {
+    "status": "live",
+    "channel_name": "Sansad TV",
+    "title": "Sports Dugout",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sansadtv-sansad-tv-sports-dugout-aa0d630909d0.png"
+  },
+  "729": {
+    "status": "live",
+    "channel_name": "Sun Gemini Comedy",
+    "title": "Koruko Comedy - Live Callers",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sungeminicomedy-sun-gemini-comedy-koruko-comedy-live-calle-530843ef8a66.png"
   },
   "1984": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi HD",
-    "title": "IDFC First Bank India vs England Test 2024 Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-idfc-first-bank-ind-d5f23f92d98a.png"
+    "title": "TATA WPL Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-tata-wpl-highlights-c55222b80970.png"
   },
   "1985": {
     "status": "live",
     "channel_name": "Star Sports 2 Hindi",
-    "title": "IDFC First Bank India vs England Test 2024 Highlights",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-idfc-first-bank-india--796ba9d62d2a.png"
+    "title": "TATA WPL Highlights",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-tata-wpl-highlights-a57288dec214.png"
   },
   "1998": {
     "status": "live",
@@ -26,13 +38,13 @@
   "2852": {
     "status": "live",
     "channel_name": "Star Sports 2 Telugu",
-    "title": "Jai Ho - India's Greatest Wins",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-jai-ho-india-s-greate-fda1fc987d09.png"
+    "title": "Greatest Tests: 21st Century",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-greatest-tests-21st-c-4bebc975f6f3.png"
   },
   "2853": {
     "status": "live",
     "channel_name": "Star Sports 2 Tamil",
-    "title": "Jai Ho - India's Greatest Wins",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-jai-ho-india-s-greates-68549edf094b.png"
+    "title": "Greatest Tests: 21st Century",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-greatest-tests-21st-ce-2dec4f6983ce.png"
   }
 }
