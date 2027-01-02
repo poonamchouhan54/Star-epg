@@ -1,1 +1,11 @@
-{}
+{
+  "Star.Sports.Khel.in": {
+    "status": "live",
+    "quality": "SD/WITHOUT-HD",
+    "ist_time": "2027-01-02 18:31:03 IST",
+    "channel_name": "Star Sports Khel",
+    "title": "Live - Indian Street Premier League T10 Cricket",
+    "clean_title": "Indian Street Premier League T10 Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/cricket-star-sports-khel-live-indian-street-premie-b9faffc4d455.png"
+  }
+}
