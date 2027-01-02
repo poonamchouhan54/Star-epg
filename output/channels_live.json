@@ -1,56 +1,20 @@
 {
-  "204": {
+  "Star.Sports.Khel.in": {
     "status": "live",
-    "channel_name": "DD Sports",
-    "title": "Elite Delhi State Boxing Championship",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-elite-delhi-state-boxing-champio-4d57499de122.png"
-  },
-  "875": {
-    "status": "live",
-    "channel_name": "Eurosport HD",
-    "title": "Big Bash League Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-bash-league-cricket-933fbbc5edea.png"
-  },
-  "1294": {
-    "status": "live",
-    "channel_name": "Eurosport",
-    "title": "Big Bash League Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-big-bash-league-cricket-565b96d87b19.png"
-  },
-  "1751": {
-    "status": "live",
-    "channel_name": "Zee Punjabi",
-    "title": "Asian Premier Kabaddi League 2026",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/zeepunjabi-zee-punjabi-asian-premier-kabaddi-league-2-845518d0ba82.png"
-  },
-  "1984": {
-    "status": "live",
-    "channel_name": "Star Sports 2 Hindi HD",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-one-day-internation-32c8ab9adb72.png"
-  },
-  "1985": {
-    "status": "live",
-    "channel_name": "Star Sports 2 Hindi",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-one-day-international--208aaa9dd4e8.png"
-  },
-  "1998": {
-    "status": "live",
+    "quality": "SD/WITHOUT-HD",
+    "ist_time": "2027-01-02 13:37:45 IST",
     "channel_name": "Star Sports Khel",
-    "title": "Vijay Hazare Trophy",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-vijay-hazare-trophy-8f425cd9497f.png"
+    "title": "Live - Vijay Hazare Trophy",
+    "clean_title": "Vijay Hazare Trophy",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/sports-star-sports-khel-live-vijay-hazare-trophy-6ba44ea62f7d.png"
   },
-  "2852": {
+  "Eurosport.in": {
     "status": "live",
-    "channel_name": "Star Sports 2 Telugu",
-    "title": "One-Day International Cricket",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-one-day-international-ced10fff597f.png"
-  },
-  "2853": {
-    "status": "live",
-    "channel_name": "Star Sports 2 Tamil",
-    "title": "T20I Team Of The Year",
-    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-t20i-team-of-the-year-9492dac86dd6.png"
+    "quality": "HD",
+    "ist_time": "2027-01-02 13:37:45 IST",
+    "channel_name": "Eurosport",
+    "title": "Live - Big Bash League Cricket",
+    "clean_title": "Big Bash League Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/cricket-eurosport-live-big-bash-league-cricket-f5734bd0e14b.png"
   }
 }
