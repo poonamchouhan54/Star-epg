@@ -1,1 +1,56 @@
-{}
+{
+  "204": {
+    "status": "live",
+    "channel_name": "DD Sports",
+    "title": "1st World Yogasana Championship-2026",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/ddsports-dd-sports-1st-world-yogasana-championship--0da39454aee0.png"
+  },
+  "717": {
+    "status": "live",
+    "channel_name": "News18 Bangla",
+    "title": "Newsroom Live",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/news18bangla-news18-bangla-newsroom-live-cf6d94ed814f.png"
+  },
+  "875": {
+    "status": "live",
+    "channel_name": "Eurosport HD",
+    "title": "Big Cricket League",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosporthd-eurosport-hd-big-cricket-league-657ab5bcd813.png"
+  },
+  "1294": {
+    "status": "live",
+    "channel_name": "Eurosport",
+    "title": "Big Cricket League",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/eurosport-eurosport-big-cricket-league-ad0d1f86c406.png"
+  },
+  "1984": {
+    "status": "live",
+    "channel_name": "Star Sports 2 Hindi HD",
+    "title": "T20 Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindihd-star-sports-2-hindi-hd-t20-cricket-6df93eca4659.png"
+  },
+  "1985": {
+    "status": "live",
+    "channel_name": "Star Sports 2 Hindi",
+    "title": "T20 Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2hindi-star-sports-2-hindi-t20-cricket-6a677b991f5c.png"
+  },
+  "1998": {
+    "status": "live",
+    "channel_name": "Star Sports Khel",
+    "title": "Jai Ho 2023 - IND In Aus",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsportskhel-star-sports-khel-jai-ho-2023-ind-in-aus-6160a449144d.png"
+  },
+  "2852": {
+    "status": "live",
+    "channel_name": "Star Sports 2 Telugu",
+    "title": "Test Review",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2telugu-star-sports-2-telugu-test-review-7c8d41c852e4.png"
+  },
+  "2853": {
+    "status": "live",
+    "channel_name": "Star Sports 2 Tamil",
+    "title": "Test Cricket",
+    "tvg_logo": "https://raw.githubusercontent.com/poonamchouhan54/Star-epg/main/output/logos/starsports2tamil-star-sports-2-tamil-test-cricket-5c16c624e48f.png"
+  }
+}
